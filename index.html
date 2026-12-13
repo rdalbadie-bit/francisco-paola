@@ -159,6 +159,13 @@ figure { margin: 0; }
 .gate.open .seal { transform: translate(-50%, -50%) scale(1.2); opacity: 0; pointer-events: none; }
 .gate.open .seal::after { animation: none; }
 .intro-hint { position: relative; transition: opacity .4s; }
+.intro-top .to span { display: block; }
+.intro-top .to.largo { font-size: clamp(1.9rem, 8vw, 2.3rem); }
+.intro-mesa { position: relative; margin: -6px 0 -4px; text-align: center; line-height: 1; transition: opacity .25s; }
+.intro-mesa small { display: block; font-family: var(--font-script); font-size: 1.9rem; color: var(--blue); }
+.intro-mesa b { display: block; font-size: 3rem; font-weight: 600; color: var(--gold-deep); }
+.intro-mesa.largo b { font-size: 2rem; }
+.intro.opening .intro-mesa { opacity: 0; }
 .intro.opening .intro-hint, .intro.opening .intro-proto { opacity: 0; }
 .intro-proto { position: absolute; left: 0; right: 0; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); text-align: center; font-family: var(--font-label); font-size: .68rem; letter-spacing: .08em; color: var(--ink-soft); transition: opacity .4s; }
 
@@ -386,7 +393,26 @@ html.intro-on .hero-sheet { opacity: 0; transform: translateY(18px) scale(.97); 
 }
 .opt input:checked + span { border-color: var(--blue); background: var(--blue); color: #fff; }
 .opt input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
-.form-error { font-style: italic; color: #B0475B; }
+.form-error { font-style: italic; color: #B0475B; text-align: center; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#personas { display: grid; gap: 14px; }
+.persona { display: grid; gap: 12px; padding: 16px 12px; border: 1px solid rgba(58, 67, 97, .16); border-radius: 12px; background: rgba(255, 253, 249, .65); }
+.persona-nombre { font-family: var(--font-script); font-size: 1.9rem; line-height: 1.15; text-align: center; color: var(--blue); overflow-wrap: anywhere; }
+.p-nombres { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.p-ayuda { grid-column: 1 / -1; font-size: .95rem; font-style: italic; color: var(--ink-soft); text-align: center; }
+.p-detalle { display: grid; gap: 10px; }
+.persona .opt { flex: 1 1 100px; }
+.persona select.p-dieta { font-size: 1.02rem; padding-left: 10px; }
+.rsvp select.empty { color: var(--ink-soft); font-style: italic; }
+.rsvp select option { color: var(--ink); font-style: normal; }
+.rsvp input[readonly] { background: transparent; color: var(--ink-soft); }
+.rsvp .btn:disabled { opacity: .6; cursor: wait; }
+.note { font-size: .95rem; color: var(--ink-soft); text-align: center; }
+.gracias { display: grid; gap: 10px; justify-items: center; text-align: center; }
+.gracias .g-titulo { font-family: var(--font-script); font-size: 2.3rem; line-height: 1.2; color: var(--blue); }
+.resumen-resp { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.resumen-resp b { font-weight: 600; color: var(--blue-deep); }
+.link-btn { background: none; border: 0; padding: 8px; font: inherit; font-style: italic; color: var(--blue-deep); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .hint { font-size: .98rem; line-height: 1.5; color: var(--ink-soft); }
 .sel { color: var(--ink); white-space: nowrap; -webkit-user-select: all; user-select: all; font-variant-numeric: lining-nums; }
 
@@ -504,7 +530,6 @@ html.js .reveal.in { opacity: 1; transform: none; }
       <div class="sheet hero-sheet">
         <svg class="azahar hero-az" data-azahar=".66" aria-hidden="true" focusable="false"></svg>
         <div class="deckle frame-line card-hero">
-          <p class="greet" id="greet" hidden></p>
           <p class="label">Nos casamos</p>
           <div class="arch" id="arch"><img id="arch-img" alt="Francisco y Paola" src="foto.jpg"></div>
           <h1 class="names" id="names">Francisco <span class="amp">&amp;</span> Paola</h1>
@@ -517,7 +542,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
       </div>
     </section>
 
-    <p class="proto"><span class="proto-tag">Vista previa</span> La fecha está por confirmar. Hora, teléfono y link de la lista de novios son de ejemplo. <a href="#familia-perez" id="proto-link">Ver como “Familia Pérez”</a></p>
+    <p class="proto"><span class="proto-tag">Vista previa</span> La fecha está por confirmar. La hora y el link de la lista de novios son de ejemplo.</p>
 
     <section class="section reveal" aria-labelledby="h-fecha">
       <p class="label">Guarda la fecha</p>
@@ -599,13 +624,6 @@ html.js .reveal.in { opacity: 1; transform: none; }
       <p class="small soft" data-s="Es en el campo: puedes venir con zapatillas." data-p="Es en el campo: pueden venir con zapatillas.">Es en el campo: puedes venir con zapatillas.</p>
     </section>
 
-    <section class="section reveal" id="transporte" aria-labelledby="h-transporte">
-      <p class="label">Transporte</p>
-      <h2 class="h2" id="h-transporte"><span>Bus de</span><em>acercamiento</em></h2>
-      <p class="small">Horarios y punto de salida por confirmar.</p>
-      <p class="small soft" data-s="Cuéntanos en tu confirmación si lo usarás." data-p="Cuéntennos en su confirmación si lo usarán.">Cuéntanos en tu confirmación si lo usarás.</p>
-    </section>
-
     <section class="section reveal" aria-labelledby="h-regalos">
       <p class="label">Regalos</p>
       <h2 class="h2" id="h-regalos"><span data-s="Tu presencia es" data-p="Su presencia es">Tu presencia es</span><em>nuestro mejor regalo</em></h2>
@@ -628,49 +646,49 @@ html.js .reveal.in { opacity: 1; transform: none; }
     <section class="section rsvp reveal" id="confirmar" aria-labelledby="h-rsvp">
       <p class="label">Confirmación</p>
       <h2 class="h2" id="h-rsvp"><span data-s="Confirma tu" data-p="Confirmen su">Confirma tu</span><em>asistencia</em></h2>
-      <p class="small"><span data-s="Por favor, responde antes del" data-p="Por favor, respondan antes del">Por favor, responde antes del</span> <strong>6 de febrero de 2027</strong>.</p>
+      <p class="small" id="plazo">Por favor, responde antes del <strong>6 de febrero de 2027</strong>.</p>
       <p class="seats" id="seats" hidden></p>
       <div class="sheet letter-sheet">
         <div class="deckle frame-line letter">
           <p class="letter-to">Queridos Francisco y Paola:</p>
           <form id="rsvp-form" novalidate>
-            <div class="field">
-              <label for="rsvp-nombre">Nombre y apellido</label>
-              <input type="text" id="rsvp-nombre" autocomplete="name" placeholder="Ej.: Carmen Rojas">
+            <div id="personas"></div>
+            <div id="cancion-block">
+              <label class="sr" for="f-cancion">Canción infaltable para la fiesta</label>
+              <input type="text" id="f-cancion" placeholder="Canción infaltable para la fiesta" maxlength="120">
             </div>
-            <fieldset class="field">
-              <legend data-s="¿Nos acompañas?" data-p="¿Nos acompañan?">¿Nos acompañas?</legend>
-              <div class="choice">
-                <label class="opt"><input type="radio" name="asiste" value="si" checked><span data-s="Sí, ahí estaré" data-p="Sí, ahí estaremos">Sí, ahí estaré</span></label>
-                <label class="opt"><input type="radio" name="asiste" value="no"><span data-s="No podré ir" data-p="No podremos ir">No podré ir</span></label>
-              </div>
-            </fieldset>
-            <div class="field" id="field-personas">
-              <label for="rsvp-personas">¿Cuántas personas asistirán?</label>
-              <select id="rsvp-personas"></select>
-            </div>
-            <fieldset class="field" id="field-bus">
-              <legend data-s="¿Usarás el bus?" data-p="¿Usarán el bus?">¿Usarás el bus?</legend>
-              <div class="choice">
-                <label class="opt"><input type="radio" name="bus" value="si"><span>Sí</span></label>
-                <label class="opt"><input type="radio" name="bus" value="no"><span>No</span></label>
-              </div>
-            </fieldset>
-            <div class="field" id="field-dieta">
-              <label for="rsvp-dieta">Alergias o dieta especial <span class="optional">opcional</span></label>
-              <input type="text" id="rsvp-dieta" placeholder="Ej.: vegetariano, sin gluten">
-            </div>
-            <div class="field">
-              <label for="rsvp-mensaje">Unas palabras para los novios <span class="optional">opcional</span></label>
-              <textarea id="rsvp-mensaje" rows="3" placeholder="Les deseamos…"></textarea>
-            </div>
-            <p class="form-error" id="rsvp-error" role="alert" hidden>Escribe tu nombre para que sepamos quién responde.</p>
-            <a class="btn btn-wide" id="rsvp-send" href="https://wa.me/" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 11.5a8 8 0 0 1-11.6 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/></svg>
-              Responder por WhatsApp
-            </a>
-            <p class="hint">Se abrirá WhatsApp con la respuesta ya escrita; solo falta enviarla. Las respuestas llegan a <span id="phone-owner">Paola</span> al <span class="sel" id="phone-text">+56 9 0000 0000</span>.</p>
+            <p class="form-error" id="f-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn-wide" id="send">Enviar confirmación</button>
+            <p class="note">Tu respuesta les llega directo a Francisco y Paola.</p>
           </form>
+          <div class="gracias" id="gracias" tabindex="-1" role="status" hidden>
+            <p class="g-titulo" id="gracias-titulo">¡Gracias!</p>
+            <p id="gracias-texto">Recibimos tu confirmación.</p>
+            <ul class="resumen-resp" id="gracias-resumen"></ul>
+            <button type="button" class="link-btn" id="otra">Cambiar mi respuesta</button>
+          </div>
+          <!-- Una ficha por persona invitada (la crea el programa según la planilla) -->
+          <template id="tpl-persona">
+            <div class="persona" role="group">
+              <p class="persona-nombre"></p>
+              <div class="p-nombres">
+                <p class="p-ayuda"></p>
+                <input type="text" class="p-nom" placeholder="Nombre" autocomplete="given-name" maxlength="60">
+                <input type="text" class="p-ape" placeholder="Apellido" autocomplete="family-name" maxlength="60">
+              </div>
+              <div class="choice">
+                <label class="opt"><input type="radio" class="p-si" value="si" checked><span>Sí, asisto</span></label>
+                <label class="opt"><input type="radio" class="p-no" value="no"><span>No podré</span></label>
+              </div>
+              <div class="p-detalle">
+                <select class="p-dieta empty">
+                  <option value="" disabled selected>Alergia o restricción alimentaria</option>
+                  <option>Ninguna</option><option>Vegetariano</option><option>Vegano</option><option>Celíaco</option><option>Otro</option>
+                </select>
+                <input type="text" class="p-otro" placeholder="Cuéntanos cuál" maxlength="100" hidden>
+              </div>
+            </div>
+          </template>
         </div>
       </div>
     </section>
@@ -696,7 +714,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
 
   /* ===== Datos editables =====
      Reales: fecha deseada (6 de marzo de 2027, por confirmar), lugar, vestimenta, actividades, lista de novios, foto.
-     De ejemplo: hora, WhatsApp, link exacto de la lista y del mapa, invitados. */
+     De ejemplo: hora, fecha límite de confirmación, link exacto de la lista y del mapa. */
   const CONFIG = {
     novio: 'Francisco',
     novia: 'Paola',
@@ -707,19 +725,13 @@ html.js .reveal.in { opacity: 1; transform: none; }
     lugar: { nombre: 'Fundo Las Pataguas', direccion: 'S/N, El Tabo', hora: '17:00' },
     mapa: '',          // link de la ubicación que manden los novios; vacío busca el nombre del lugar
     listaNovios: 'https://milistadenovios.cl/',
-    whatsapp: '56900000000',
-    whatsappTexto: '+56 9 0000 0000',
-    respondeA: 'Paola',
     foto: 'foto.jpg',
     musica: 'musica.mp3', // «Perfect» (Ed Sheeran), ya recortada desde el segundo 19 y con entrada suave; vacío usa una caja musical generada
     musicaInicio: 0,      // segundo desde el que parte el MP3 (0 porque el archivo ya viene recortado)
-    transporte: false, // true muestra la sección de bus y la pregunta en la confirmación
-    // Cada invitado tiene su propio link: .../#familia-perez
-    invitados: {
-      'familia-perez': { nombre: 'Familia Pérez', saludo: 'Querida Familia Pérez', cupos: 4, plural: true },
-      'tia-carmen': { nombre: 'Tía Carmen', saludo: 'Querida tía Carmen', cupos: 1, plural: false },
-      'juan-y-sofia': { nombre: 'Juan y Sofía', saludo: 'Queridos Juan y Sofía', cupos: 2, plural: true }
-    }
+    // Plazo para confirmar: 6 de febrero de 2027. Desde el 7 se sigue aceptando, pero se avisa en la página.
+    plazo: '2027-02-07T00:00:00-03:00',
+    // Aplicación web de la planilla "Matrimonio Pao y Pancho": da el nombre del invitado según su código (?i=...) y guarda las confirmaciones.
+    api: 'https://script.google.com/macros/s/AKfycbzx3z4o-tfcsWnPu_nr5ezH7rVN6yJUyXL6OHbL_20gvYEImg51bWx_I7eF7Z2HBqvJZA/exec'
   };
 
   const $ = id => document.getElementById(id);
@@ -873,7 +885,6 @@ html.js .reveal.in { opacity: 1; transform: none; }
   /* ===== Bordes y follaje: se recalculan si cambia el tamaño ===== */
   const deckles = Array.from(document.querySelectorAll('.deckle'));
   const foils = Array.from(document.querySelectorAll('[data-foil]'));
-  if (!CONFIG.transporte) { $('transporte').hidden = true; $('field-bus').hidden = true; }
   function layoutAll(list) {
     list.forEach(el => {
       const i = deckles.indexOf(el);
@@ -921,8 +932,6 @@ html.js .reveal.in { opacity: 1; transform: none; }
     '&ctz=' + enc(CONFIG.zonaHoraria) +
     '&details=' + enc(detalles) +
     '&location=' + enc(place(CONFIG.lugar));
-  $('phone-text').textContent = CONFIG.whatsappTexto;
-  $('phone-owner').textContent = CONFIG.respondeA;
 
   /* ===== Cuenta regresiva ===== */
   const target = fecha.getTime();
@@ -957,109 +966,335 @@ html.js .reveal.in { opacity: 1; transform: none; }
     revealEls.forEach(el => el.classList.add('in'));
   }
 
-  /* ===== Invitado personalizado (link con #nombre) ===== */
-  let guest = null, nameTouched = false;
-  function readGuest() {
-    let slug = '';
-    try { slug = decodeURIComponent(location.hash.replace(/^#/, '')).toLowerCase().trim(); } catch (e) { slug = ''; }
-    if (!slug || slug === 'general' || slug === 'confirmar') return null;
-    if (CONFIG.invitados[slug]) return CONFIG.invitados[slug];
-    const nombre = slug.split('-').filter(Boolean)
-      .map(w => (w === 'y' || w === 'e') ? w : w[0].toUpperCase() + w.slice(1)).join(' ');
-    if (!nombre) return null;
-    return { nombre, saludo: 'Hola, ' + nombre, cupos: null, plural: /^familia\b|\s(y|e)\s/i.test(nombre) };
+  /* ===== Invitado personalizado y confirmación por persona ===== */
+  // El link trae ?i=código; la planilla devuelve quién invita, el invitado y su acompañante.
+  const enc2 = encodeURIComponent;
+  const codigo = (new URLSearchParams(location.search).get('i') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 20);
+  const form = $('rsvp-form'), send = $('send'), err = $('f-error'), lista = $('personas');
+  let pareja = false;                 // true si la invitación es con acompañante
+  let cargada = false;                // true cuando llegaron los datos de la invitación (link personal)
+  let fichas = [];                    // una por persona: { el, datos }
+  let enviando = false, respondida = false;
+
+  function aplicaPlural() {
+    document.querySelectorAll('[data-s]').forEach(el => { el.textContent = pareja ? el.dataset.p : el.dataset.s; });
   }
-  function applyGuest() {
-    guest = readGuest();
-    const plural = !!(guest && guest.plural);
-    document.querySelectorAll('[data-s]').forEach(el => { el.textContent = plural ? el.dataset.p : el.dataset.s; });
-    $('env-label').textContent = guest ? 'Una invitación para' : 'Una invitación';
-    $('env-to').textContent = guest ? guest.nombre : 'para ti';
-    $('greet').hidden = !guest;
-    $('greet').textContent = guest ? guest.saludo : '';
-
-    const seats = $('seats');
-    if (guest && guest.cupos) {
-      const n = guest.cupos;
-      seats.textContent = `Reservamos ${n} ${n === 1 ? 'lugar' : 'lugares'} para ${plural ? 'ustedes' : 'ti'}.`;
-      seats.hidden = false;
-    } else {
-      seats.hidden = true;
+  // Antes del plazo: "responde antes del 6 de febrero"; ya respondido, "puedes cambiarla hasta el 6"; después, avisa.
+  function textoPlazo(respondio) {
+    const fin = '6 de febrero', p = $('plazo');
+    if (Date.now() < new Date(CONFIG.plazo).getTime()) {
+      p.textContent = respondio
+        ? (pareja ? 'Pueden cambiar su respuesta' : 'Puedes cambiar tu respuesta') + ' hasta el ' + fin + ' de 2027.'
+        : (pareja ? 'Por favor, respondan' : 'Por favor, responde') + ' antes del ' + fin + ' de 2027.';
+      return;
     }
+    p.textContent = 'El plazo para confirmar terminó el ' + fin + '. ' + (respondio
+      ? 'Si algo cambió, ' + (pareja ? 'avísennos' : 'avísanos') + ' aquí.'
+      : (pareja ? 'Si aún no responden, háganlo' : 'Si aún no respondes, hazlo') + ' aquí lo antes posible.');
+  }
+  textoPlazo(false);
 
-    const sel = $('rsvp-personas');
-    const max = guest && guest.cupos ? guest.cupos : 6;
-    sel.innerHTML = '';
-    for (let i = 1; i <= max; i++) {
-      const o = document.createElement('option');
-      o.value = String(i);
-      o.textContent = i === 1 ? '1 persona' : `${i} personas`;
-      sel.appendChild(o);
-    }
-    sel.value = String(guest && guest.cupos ? guest.cupos : 1);
-    if (!nameTouched) $('rsvp-nombre').value = guest ? guest.nombre : '';
-
-    const link = $('proto-link');
-    if (guest) { link.href = '#general'; link.textContent = 'Ver versión general'; }
-    else { link.href = '#familia-perez'; link.textContent = 'Ver como “Familia Pérez”'; }
-    updateRsvp();
+  function armaFichas(personas) {
+    lista.textContent = '';
+    fichas = personas.map((p, i) => {
+      const el = $('tpl-persona').content.firstElementChild.cloneNode(true);
+      const q = s => el.querySelector(s);
+      const titulo = q('.persona-nombre');
+      titulo.textContent = p.titulo;
+      titulo.hidden = !p.titulo;
+      titulo.id = 'persona-' + i;
+      if (p.titulo) el.setAttribute('aria-labelledby', titulo.id);
+      // Nombre y apellido: se piden cuando falta alguno (acompañante sin nombre, o solo el nombre en la planilla)
+      q('.p-nombres').hidden = !p.pideNombre;
+      q('.p-ayuda').textContent = p.ayuda || '';
+      q('.p-ayuda').hidden = !p.ayuda;
+      const suyo = i > 0 ? ' de tu acompañante' : '';
+      q('.p-nom').value = p.nombre || '';
+      q('.p-ape').value = p.apellido || '';
+      q('.p-nom').readOnly = !!p.nombre;       // el nombre que ya está en la planilla no se cambia aquí
+      q('.p-nom').setAttribute('aria-label', 'Nombre' + suyo);
+      q('.p-ape').setAttribute('aria-label', 'Apellido' + suyo);
+      if (p.pideNombre) { q('.p-nom').setAttribute('aria-required', 'true'); q('.p-ape').setAttribute('aria-required', 'true'); }
+      if (i > 0) q('.p-nom').autocomplete = q('.p-ape').autocomplete = 'off';
+      q('.p-si').name = q('.p-no').name = 'asiste-' + i;
+      q('.p-dieta').setAttribute('aria-label', 'Alergia o restricción alimentaria');
+      q('.p-otro').setAttribute('aria-label', '¿Cuál alergia o restricción?');
+      lista.appendChild(el);
+      return { el, datos: p };
+    });
+    update();
   }
 
-  /* ===== Confirmación por WhatsApp ===== */
-  const form = $('rsvp-form'), send = $('rsvp-send'), err = $('rsvp-error'), nameIn = $('rsvp-nombre');
-  const pareja = `${CONFIG.novio} y ${CONFIG.novia}`;
-  function rsvpData() {
-    const checked = form.querySelector('input[name="asiste"]:checked');
-    const bus = form.querySelector('input[name="bus"]:checked');
+  function aplicaInvitado(g) {
+    const to = $('env-to');
+    if (g && g.nombre) {
+      const completo = (n, a) => [n, a].filter(Boolean).join(' ');
+      const titular = completo(g.nombre, g.apellido);
+      const acomp = g.acompanante ? completo(g.acompanante.nombre, g.acompanante.apellido) : '';
+      pareja = !!g.acompanante;
+
+      // Sobre: "Para" + nombre (+ "y" acompañante)
+      $('env-label').textContent = 'Una invitación para';
+      const lineas = [titular];
+      if (pareja) lineas.push('y ' + (acomp || 'acompañante'));
+      to.textContent = '';
+      lineas.forEach(t => { const sp = document.createElement('span'); sp.textContent = t; to.appendChild(sp); });
+      to.classList.toggle('largo', pareja || titular.length > 18);
+
+      // Mesa sobre la tarjeta: la planilla la manda solo desde el día antes del matrimonio
+      const mesa = String(g.mesa || '').trim();
+      if (mesa && !$('intro-mesa')) {
+        const caja = document.createElement('p');
+        caja.id = 'intro-mesa';
+        caja.className = 'intro-mesa' + (mesa.length > 3 ? ' largo' : '');
+        const rotulo = document.createElement('small');
+        rotulo.textContent = pareja ? 'Su mesa' : 'Tu mesa';
+        const numero = document.createElement('b');
+        numero.textContent = mesa;
+        caja.append(rotulo, numero);
+        gate.parentNode.insertBefore(caja, gate);
+      }
+
+      $('seats').textContent = pareja ? 'Reservamos 2 lugares para ustedes.' : 'Reservamos 1 lugar para ti.';
+      $('seats').hidden = false;
+      aplicaPlural();
+      textoPlazo(false);
+
+      const falta = x => !String(x || '').trim();
+      const personas = [{ titulo: titular, nombre: g.nombre, apellido: g.apellido,
+        pideNombre: falta(g.apellido), ayuda: 'Completa tu nombre y apellido' }];
+      if (pareja) {
+        const a = g.acompanante;
+        personas.push(acomp
+          ? { titulo: acomp, nombre: a.nombre, apellido: a.apellido, pideNombre: falta(a.apellido), ayuda: 'Completa el nombre y apellido de tu acompañante' }
+          : { titulo: 'Tu acompañante', nombre: '', apellido: '', pideNombre: true, ayuda: 'Nombre y apellido de tu acompañante' });
+      }
+      armaFichas(personas);
+      cargada = true;
+      if (g.respuesta && g.respuesta.personas && g.respuesta.personas.length) muestraPrevia(g.respuesta);
+    } else if (codigo) {
+      err.textContent = 'No pudimos cargar los datos de tu invitación. Revisa tu conexión y vuelve a abrir el link que te enviaron.';
+      err.hidden = false;
+    }
+    to.style.visibility = '';
+  }
+
+  // Una respuesta ya guardada: rellena las fichas y muestra "ya respondiste" con la opción de cambiarla.
+  function rellena(resp) {
+    fichas.forEach((f, i) => {
+      const p = resp.personas[i];
+      if (!p) return;
+      const q = s => f.el.querySelector(s);
+      q(p.asiste === 'no' ? '.p-no' : '.p-si').checked = true;
+      const dieta = String(p.dieta || '');
+      if (/^Otro/.test(dieta)) {
+        q('.p-dieta').value = 'Otro';
+        const det = dieta.replace(/^Otro:?\s*/, '');
+        q('.p-otro').value = det === 'sin detalle' ? '' : det;
+      } else if (dieta) {
+        q('.p-dieta').value = dieta;
+      }
+      if (f.datos.pideNombre && p.nombre && p.nombre !== 'Acompañante') {
+        let nom = String(p.nombre).trim(), ape = String(p.apellido || '').trim();
+        if (!ape && /\s/.test(nom)) { ape = nom.split(/\s+/).pop(); nom = nom.slice(0, nom.length - ape.length).trim(); }
+        q('.p-nom').value = nom;
+        q('.p-ape').value = ape;
+      }
+    });
+    $('f-cancion').value = resp.cancion || '';
+    update();
+  }
+  function muestraPrevia(resp) {
+    rellena(resp);
+    respondida = true;
+    muestraGracias(fichas.map(leeFicha), 'previa', resp.fecha);
+  }
+
+  function leeFicha(f, i) {
+    const q = s => f.el.querySelector(s);
+    const asiste = q('.p-no').checked ? 'no' : 'si';
+    const dieta = q('.p-dieta').value;
+    const nom = q('.p-nom').value.trim(), ape = q('.p-ape').value.trim();
+    const pide = f.datos.pideNombre;
     return {
-      nombre: nameIn.value.trim(),
-      asiste: checked ? checked.value : 'si',
-      personas: $('rsvp-personas').value || '1',
-      bus: CONFIG.transporte && bus ? bus.value : '',
-      dieta: $('rsvp-dieta').value.trim(),
-      mensaje: $('rsvp-mensaje').value.trim()
+      nombre: pide ? (nom || f.datos.nombre || (i > 0 ? 'Acompañante' : '')) : f.datos.nombre,
+      apellido: pide ? ape : (f.datos.apellido || ''),
+      nom, ape,
+      asiste,
+      dieta: asiste !== 'si' ? '' : (dieta === 'Otro' ? 'Otro: ' + q('.p-otro').value.trim() : dieta)
     };
   }
-  function buildMessage(d) {
-    const plural = !!(guest && guest.plural);
-    const L = [];
-    if (d.asiste === 'si') {
-      L.push(plural
-        ? `¡Hola, ${pareja}! Confirmamos nuestra asistencia a su matrimonio ${CONFIG.fechaTexto}.`
-        : `¡Hola, ${pareja}! Confirmo mi asistencia a su matrimonio ${CONFIG.fechaTexto}.`);
-      L.push('', 'Nombre: ' + (d.nombre || '—'), 'Personas: ' + d.personas);
-      if (d.bus) L.push('Bus de acercamiento: ' + (d.bus === 'si' ? 'sí' : 'no'));
-      if (d.dieta) L.push('Alergias o dieta: ' + d.dieta);
+  function update() {
+    let alguien = false;
+    fichas.forEach((f, i) => {
+      const q = s => f.el.querySelector(s);
+      const va = !q('.p-no').checked;
+      if (va) alguien = true;
+      q('.p-detalle').hidden = !va;
+      if (f.datos.pideNombre && i > 0) q('.p-nombres').hidden = !va;   // nombre del acompañante: solo si va
+      q('.p-otro').hidden = q('.p-dieta').value !== 'Otro';
+      q('.p-dieta').classList.toggle('empty', !q('.p-dieta').value);
+    });
+    $('cancion-block').hidden = !alguien;
+  }
+  function limpiaError() {
+    err.hidden = true;
+    form.querySelectorAll('[aria-invalid]').forEach(el => el.removeAttribute('aria-invalid'));
+  }
+  function valida(datos) {
+    for (let i = 0; i < fichas.length; i++) {
+      const f = fichas[i], d = datos[i], q = s => f.el.querySelector(s);
+      const quien = fichas.length < 2 ? '' : (f.datos.pideNombre ? ' de tu acompañante' : ' de ' + f.datos.titulo);
+      if (f.datos.pideNombre && (i === 0 || d.asiste === 'si')) {
+        if (!d.nom) return [q('.p-nom'), i > 0 ? 'Escribe el nombre de tu acompañante.' : 'Escribe tu nombre.'];
+        if (!d.ape) return [q('.p-ape'), i > 0 ? 'Escribe el apellido de tu acompañante.' : 'Escribe tu apellido.'];
+      }
+      if (d.asiste === 'si' && !d.dieta) return [q('.p-dieta'), 'Elige la alimentación' + quien + '. Si no hay ninguna restricción, elige "Ninguna".'];
+      if (d.asiste === 'si' && /^Otro:\s*$/.test(d.dieta)) return [q('.p-otro'), 'Cuéntanos cuál es la alergia o restricción' + quien + '.'];
+    }
+    return null;
+  }
+  // modo: 'nueva' (primera respuesta), 'cambio' (respondió de nuevo) o 'previa' (ya había respondido al abrir).
+  function muestraGracias(datos, modo, cuando) {
+    const nombres = datos.filter(d => d.nombre !== 'Acompañante').map(d => d.nombre.split(/\s+/)[0]).join(' y ');
+    const vienen = datos.some(d => d.asiste === 'si');
+    if (modo === 'previa') {
+      $('gracias-titulo').textContent = pareja ? 'Ya recibimos su respuesta' : 'Ya recibimos tu respuesta';
+      let dia = '';
+      try { if (cuando) dia = new Date(cuando).toLocaleDateString('es-CL', { day: 'numeric', month: 'long', timeZone: CONFIG.zonaHoraria }); } catch (e) { dia = ''; }
+      $('gracias-texto').textContent = dia ? (pareja ? 'Nos respondieron el ' : 'Nos respondiste el ') + dia + '.' : '';
+      $('gracias-texto').hidden = !dia;
     } else {
-      L.push(plural
-        ? `Hola, ${pareja}. Lamentablemente no podremos acompañarlos ${CONFIG.fechaTexto}.`
-        : `Hola, ${pareja}. Lamentablemente no podré acompañarlos ${CONFIG.fechaTexto}.`);
-      L.push('', 'Nombre: ' + (d.nombre || '—'));
+      $('gracias-titulo').textContent = (vienen ? '¡Gracias, ' : 'Gracias por avisarnos, ') + nombres + (vienen ? '!' : '');
+      $('gracias-texto').textContent = (modo === 'cambio' ? 'Actualizamos ' : 'Recibimos ') + (pareja ? 'su respuesta. ' : 'tu respuesta. ') +
+        (vienen ? '¡Nos vemos el 6 de marzo!' : (pareja ? 'Los vamos a echar de menos.' : 'Te vamos a echar de menos.'));
+      $('gracias-texto').hidden = false;
     }
-    if (d.mensaje) L.push('', d.mensaje);
-    return L.join('\n');
+    const ul = $('gracias-resumen');
+    ul.textContent = '';
+    const linea = (quien, texto) => {
+      const li = document.createElement('li');
+      const b = document.createElement('b');
+      b.textContent = quien;
+      li.append(b, texto);
+      ul.appendChild(li);
+    };
+    datos.forEach(d => {
+      const quien = d.nombre === 'Acompañante' ? 'Acompañante' : [d.nombre, d.apellido].filter(Boolean).join(' ');
+      if (!quien) return;
+      linea(quien + ': ', d.asiste === 'si' ? 'asiste' + (d.dieta && d.dieta !== 'Ninguna' ? ' · ' + d.dieta : '') : 'no asiste');
+    });
+    const cancion = $('cancion-block').hidden ? '' : $('f-cancion').value.trim();
+    if (cancion) linea('Canción: ', cancion);
+    $('otra').textContent = pareja ? 'Cambiar nuestra respuesta' : 'Cambiar mi respuesta';
+    textoPlazo(true);
+    form.hidden = true;
+    $('gracias').hidden = false;
+    if (modo !== 'previa') $('gracias').focus();
   }
-  function updateRsvp() {
-    const d = rsvpData();
-    const no = d.asiste === 'no';
-    $('field-personas').hidden = no;
-    $('field-dieta').hidden = no;
-    $('field-bus').hidden = no || !CONFIG.transporte;
-    send.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + enc(buildMessage(d));
-    if (d.nombre) { err.hidden = true; nameIn.removeAttribute('aria-invalid'); }
+
+  // Link general (sin código): este celular recuerda que ya respondió (nombre y asistencia, sin alimentación)
+  // y una clave al azar que identifica su respuesta en la planilla. Con link personal no se guarda nada aquí.
+  const CLAVE_LOCAL = 'fp-rsvp-general';
+  let claveTemporal = '';
+  function nuevaClave() {
+    const b = new Uint8Array(16);
+    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(b); else for (let i = 0; i < b.length; i++) b[i] = Math.floor(Math.random() * 256);
+    return Array.from(b, x => (x % 36).toString(36)).join('');
   }
-  form.addEventListener('input', e => { if (e.target === nameIn) nameTouched = true; updateRsvp(); });
-  form.addEventListener('change', updateRsvp);
-  form.addEventListener('submit', e => { e.preventDefault(); updateRsvp(); send.focus(); });
-  send.addEventListener('click', e => {
-    updateRsvp();
-    if (!nameIn.value.trim()) {
-      e.preventDefault();
+  function claveGeneral() {
+    try {
+      let c = localStorage.getItem('fp-rsvp-clave') || '';
+      if (!/^[a-z0-9]{12,40}$/.test(c)) { c = nuevaClave(); localStorage.setItem('fp-rsvp-clave', c); }
+      return c;
+    } catch (e) { return claveTemporal || (claveTemporal = nuevaClave()); }
+  }
+  const sinDieta = ps => ps.map(p => ({ nombre: p.nombre, apellido: p.apellido, asiste: p.asiste }));
+  function guardaLocal(cuerpo) {
+    if (codigo) return;
+    try { localStorage.setItem(CLAVE_LOCAL, JSON.stringify({ fecha: new Date().toISOString(), cancion: cuerpo.cancion, personas: sinDieta(cuerpo.personas) })); } catch (e) { /* sin almacenamiento */ }
+  }
+  function leeLocal() {
+    try {
+      const r = JSON.parse(localStorage.getItem(CLAVE_LOCAL) || 'null');
+      return r && r.personas && r.personas.length ? r : null;
+    } catch (e) { return null; }
+  }
+  const MENSAJES = {
+    invitacion: 'No encontramos tu invitación. Abre el link que te enviaron por WhatsApp.',
+    plazas: 'Tu invitación cambió. Vuelve a abrir el link que te enviaron.',
+    nombre: 'Falta un nombre o un apellido. Revisa el formulario e inténtalo de nuevo.',
+    datos: 'Revisa los datos del formulario e inténtalo de nuevo.',
+    ocupado: 'Hay muchas respuestas en este momento. Inténtalo de nuevo en un minuto.'
+  };
+
+  form.addEventListener('input', () => { update(); limpiaError(); });
+  form.addEventListener('change', () => { update(); limpiaError(); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (enviando) return;
+    if (codigo && !cargada) {
+      err.textContent = 'Todavía no cargamos tu invitación. Revisa tu conexión y vuelve a abrir el link que te enviaron.';
       err.hidden = false;
-      nameIn.setAttribute('aria-invalid', 'true');
-      nameIn.focus();
+      return;
     }
+    update();
+    const datos = fichas.map(leeFicha);
+    const malo = valida(datos);
+    if (malo) {
+      err.textContent = malo[1];
+      err.hidden = false;
+      malo[0].setAttribute('aria-invalid', 'true');
+      malo[0].focus();
+      return;
+    }
+    enviando = true;
+    send.disabled = true;
+    send.textContent = 'Enviando…';
+    const cuerpo = {
+      codigo,
+      cancion: $('cancion-block').hidden ? '' : $('f-cancion').value.trim(),
+      personas: datos.map(d => ({ nombre: d.nombre, apellido: d.apellido, asiste: d.asiste, dieta: d.dieta }))
+    };
+    if (!codigo) cuerpo.clave = claveGeneral();
+    const ctrlEnvio = window.AbortController ? new AbortController() : null;
+    const plazoEnvio = setTimeout(() => { if (ctrlEnvio) ctrlEnvio.abort(); }, 25000);
+    fetch(CONFIG.api, Object.assign({ method: 'POST', body: JSON.stringify(cuerpo) }, ctrlEnvio ? { signal: ctrlEnvio.signal } : {}))
+      .then(r => r.json())
+      .then(j => {
+        if (!j || !j.ok) { const x = new Error('rechazada'); x.motivo = (j && j.error) || ''; throw x; }
+        guardaLocal(cuerpo);
+        muestraGracias(datos, respondida ? 'cambio' : 'nueva');
+        respondida = true;
+      })
+      .catch(x => {
+        err.textContent = MENSAJES[x && x.motivo] || (x && x.name === 'AbortError'
+          ? 'La conexión tardó demasiado y no sabemos si tu respuesta quedó guardada. Vuelve a abrir tu invitación para revisarlo.'
+          : 'No pudimos guardar tu respuesta. Revisa tu conexión e inténtalo de nuevo.');
+        err.hidden = false;
+      })
+      .then(() => { clearTimeout(plazoEnvio); enviando = false; send.disabled = false; send.textContent = 'Enviar confirmación'; });
   });
+  $('otra').addEventListener('click', () => {
+    limpiaError();
+    $('gracias').hidden = true;
+    form.hidden = false;
+    send.focus();
+  });
+
+  // Sin código (link general): una sola persona que escribe su nombre.
+  armaFichas([{ titulo: '', pideNombre: true }]);
+  if (!codigo) { const r = leeLocal(); if (r) muestraPrevia(r); }
+  if (codigo && CONFIG.api) {
+    $('env-to').style.visibility = 'hidden';
+    const ctrl = window.AbortController ? new AbortController() : null;
+    const espera = setTimeout(() => { if (ctrl) ctrl.abort(); }, 8000);
+    fetch(CONFIG.api + '?id=' + enc2(codigo), ctrl ? { signal: ctrl.signal } : {})
+      .then(r => r.json())
+      .then(j => aplicaInvitado(j && j.ok ? j : null))
+      .catch(() => aplicaInvitado(null))
+      .then(() => clearTimeout(espera));
+  }
 
   /* ===== Música: MP3 si existe (desde CONFIG.musicaInicio); si no, caja musical generada ===== */
   const MusicBox = (() => {
@@ -1201,25 +1436,8 @@ html.js .reveal.in { opacity: 1; transform: none; }
     later(1450, () => { hero.classList.add('revealed'); intro.classList.add('gone'); });
     later(2350, finish);
   }
-  function resetIntro() {
-    timers.splice(0).forEach(clearTimeout);
-    opened = false;
-    intro.classList.remove('gone', 'opening');
-    gate.classList.remove('open');
-    hero.classList.remove('revealed');
-    root.classList.add('intro-on');
-    lock(true);
-    window.scrollTo(0, 0);
-  }
   gate.addEventListener('click', openInvite);
-  window.addEventListener('hashchange', () => {
-    if (location.hash === '#confirmar') return;
-    applyGuest();
-    resetIntro();
-  });
-
   lock(true);
-  applyGuest();
 })();
 </script>
 </body>

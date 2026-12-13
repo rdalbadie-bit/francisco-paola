@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#3A5799">
+<title>Enviar invitación · Francisco y Paola</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<!--
+  Paso intermedio del botón "Enviar" de la planilla (hoja Invitados, columna I).
+  Solo al TOCAR el botón: avisa a la planilla (fecha en la columna P, "Enviar" en verde) y abre WhatsApp.
+  Abrir la página no marca nada: los celulares a veces cargan los links por adelantado, sin que nadie los toque.
+  Los datos vienen después del # (i = código, n = celular, t = mensaje): el navegador no los manda a ningún servidor.
+-->
+<style>
+  :root { --paper: #F2EADF; --blue: #4D6DB5; --blue-deep: #3A5799; --ink: #3A4361; --ink-soft: #686D84; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    background: var(--paper); color: var(--ink);
+    font-family: "Cormorant Garamond", Garamond, Georgia, "Times New Roman", serif;
+    padding: 24px; text-align: center;
+  }
+  /* Sin flex en body: algunas extensiones del navegador meten elementos en body y empujaban el contenido */
+  main { max-width: 360px; margin: 18vh auto 0; }
+  h1 { font-weight: 400; font-size: 1.9rem; color: var(--blue-deep); margin: 0 0 .4em; }
+  p { font-size: 1.15rem; line-height: 1.5; margin: 0 0 1.2em; }
+  #estado { color: var(--ink-soft); }
+  #estado.mal { color: #B0475B; font-weight: 700; }
+  .nota { font-size: 1rem; color: var(--ink-soft); margin-top: 1.4em; }
+  .pill {
+    display: inline-block; background: var(--blue); color: #fff; text-decoration: none;
+    font-size: 1.15rem; padding: 13px 28px; border-radius: 999px; box-shadow: 0 2px 0 var(--blue-deep);
+  }
+  .pill:hover { background: var(--blue-deep); }
+  .pill:focus-visible { outline: 2px solid var(--blue-deep); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Francisco &amp; Paola</h1>
+  <p id="estado">Toca el botón para abrir WhatsApp con el mensaje listo.</p>
+  <a id="abrir" class="pill" hidden>Enviar por WhatsApp</a>
+  <p id="nota" class="nota" hidden>Al tocarlo, la invitación queda marcada en verde en la planilla. Si al final no la mandas, borra la fecha de la columna "Enviada".</p>
+</main>
+<script>
+(function () {
+  'use strict';
+  var API = 'https://script.google.com/macros/s/AKfycbzx3z4o-tfcsWnPu_nr5ezH7rVN6yJUyXL6OHbL_20gvYEImg51bWx_I7eF7Z2HBqvJZA/exec';   // aplicación web de la planilla "Matrimonio Pao y Pancho"
+
+  var estado = document.getElementById('estado');
+  var abrir = document.getElementById('abrir');
+  var m = /^i=([A-Za-z0-9]{4,20})&n=(\d{8,15})&t=(.*)$/.exec(location.hash.slice(1));
+  if (!m) {
+    estado.className = 'mal';
+    estado.textContent = 'Este link no está completo. Vuelve a la planilla y toca "Enviar" otra vez.';
+    return;
+  }
+  var texto = m[3];
+  try { texto = encodeURIComponent(decodeURIComponent(texto)); } catch (e) { /* se usa tal como vino */ }
+  abrir.href = 'https://wa.me/' + m[2] + '?text=' + texto;
+  abrir.hidden = false;
+  document.getElementById('nota').hidden = false;
+  // Saca el celular y el mensaje de la barra de direcciones y del historial
+  try { history.replaceState(null, '', location.pathname); } catch (e) { /* no importa */ }
+
+  // Al tocar: se avisa a la planilla con sendBeacon (sigue aunque la página se vaya) y el link abre WhatsApp
+  // en el mismo toque, así el celular abre la aplicación directo.
+  abrir.addEventListener('click', function () {
+    var cuerpo = JSON.stringify({ accion: 'enviada', codigo: m[1], toque: 1 });
+    var ok = false;
+    if (!API) return;
+    try { ok = navigator.sendBeacon && navigator.sendBeacon(API, cuerpo); } catch (e) { ok = false; }
+    if (!ok) {
+      try { fetch(API, { method: 'POST', body: cuerpo, keepalive: true }); } catch (e) { /* se puede anotar a mano */ }
+    }
+    estado.textContent = 'Abriendo WhatsApp…';
+  });
+})();
+</script>
+</body>
+</html>
