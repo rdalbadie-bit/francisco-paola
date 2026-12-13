@@ -283,8 +283,8 @@ function configurar() {
   }
 
   formulasConfirmaciones_(conf);
+  armaMesas_(ss);        // antes que el Resumen: su tabla por grupo apunta a la hoja Mesas
   armaResumen_(res);
-  armaMesas_(ss);
   avisosAutomaticas_(ss);
 
   colorearCampos();
@@ -298,8 +298,8 @@ function actualizarPlanilla() {
   const ss = SpreadsheetApp.getActive();
   formulasInvitados_(ss.getSheetByName('Invitados'));
   formulasConfirmaciones_(ss.getSheetByName('Confirmaciones'));
-  armaResumen_(ss.getSheetByName('Resumen'));
   armaMesas_(ss);
+  armaResumen_(ss.getSheetByName('Resumen'));
   avisosAutomaticas_(ss);
   return 'Planilla actualizada';
 }
