@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Francisco &amp; Paola</title>
+<title>Paola &amp; Francisco</title>
 <meta name="description" content="Te invitamos a nuestro matrimonio. Sábado 6 de marzo de 2027 · Fundo Las Pataguas, El Tabo.">
 <meta name="theme-color" content="#F2EADF">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:url" content="https://rdalbadie-bit.github.io/francisco-paola/">
-<meta property="og:title" content="Francisco &amp; Paola · Nos casamos">
+<meta property="og:title" content="Paola &amp; Francisco · Nos casamos">
 <meta property="og:description" content="Sábado 6 de marzo de 2027 · Fundo Las Pataguas, El Tabo. Abre la invitación y confirma tu asistencia.">
-<meta property="og:image" content="https://rdalbadie-bit.github.io/francisco-paola/preview.jpg">
+<meta property="og:image" content="https://rdalbadie-bit.github.io/francisco-paola/preview.jpg?v=2">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Invitación al matrimonio de Francisco y Paola">
+<meta property="og:image:alt" content="Invitación al matrimonio de Paola y Francisco">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -531,8 +531,8 @@ html.js .reveal.in { opacity: 1; transform: none; }
         <svg class="azahar hero-az" data-azahar=".66" aria-hidden="true" focusable="false"></svg>
         <div class="deckle frame-line card-hero">
           <p class="label">Nos casamos</p>
-          <div class="arch" id="arch"><img id="arch-img" alt="Francisco y Paola" src="foto.jpg"></div>
-          <h1 class="names" id="names">Francisco <span class="amp">&amp;</span> Paola</h1>
+          <div class="arch" id="arch"><img id="arch-img" alt="Paola y Francisco" src="foto.jpg?v=2"></div>
+          <h1 class="names" id="names">Paola <span style="white-space:nowrap"><span class="amp">&amp;</span> Francisco</span></h1>
           <p class="hero-date">6<b>·</b>marzo<b>·</b>2027</p>
         </div>
       </div>
@@ -650,7 +650,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
       <p class="seats" id="seats" hidden></p>
       <div class="sheet letter-sheet">
         <div class="deckle frame-line letter">
-          <p class="letter-to">Queridos Francisco y Paola:</p>
+          <p class="letter-to">Queridos Paola y Francisco:</p>
           <form id="rsvp-form" novalidate>
             <div id="personas"></div>
             <div id="cancion-block">
@@ -659,7 +659,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
             </div>
             <p class="form-error" id="f-error" role="alert" hidden></p>
             <button type="submit" class="btn btn-wide" id="send">Enviar confirmación</button>
-            <p class="note">Tu respuesta les llega directo a Francisco y Paola.</p>
+            <p class="note">Tu respuesta les llega directo a Paola y Francisco.</p>
           </form>
           <div class="gracias" id="gracias" tabindex="-1" role="status" hidden>
             <p class="g-titulo" id="gracias-titulo">¡Gracias!</p>
@@ -698,8 +698,8 @@ html.js .reveal.in { opacity: 1; transform: none; }
     <div class="closing-seal" data-seal aria-hidden="true"></div>
     <p class="closing-line" data-s="Gracias por ser parte de nuestra historia." data-p="Gracias por ser parte de nuestra historia.">Gracias por ser parte de nuestra historia.</p>
     <p class="closing-script" data-s="Te esperamos" data-p="Los esperamos">Te esperamos</p>
-    <p class="closing-names">Francisco &amp; Paola · 06.03.2027</p>
-    <p class="label">#FranciscoYPaola</p>
+    <p class="closing-names">Paola &amp; Francisco · 06.03.2027</p>
+    <p class="label">#PaolaYFrancisco</p>
   </footer>
 </div>
 
@@ -725,7 +725,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
     lugar: { nombre: 'Fundo Las Pataguas', direccion: 'S/N, El Tabo', hora: '17:00' },
     mapa: '',          // link de la ubicación que manden los novios; vacío busca el nombre del lugar
     listaNovios: 'https://milistadenovios.cl/lista/44840',
-    foto: 'foto.jpg',
+    foto: 'foto.jpg?v=2',
     musica: 'musica.mp3', // «Perfect» (Ed Sheeran), ya recortada desde el segundo 19 y con entrada suave; vacío usa una caja musical generada
     musicaInicio: 0,      // segundo desde el que parte el MP3 (0 porque el archivo ya viene recortado)
     // Plazo para confirmar: 6 de febrero de 2027. Desde el 7 se sigue aceptando, pero se avisa en la página.
@@ -927,7 +927,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
   $('gift-link').href = CONFIG.listaNovios;
   const detalles = `Ceremonia a las ${CONFIG.lugar.hora} y celebración en ${place(CONFIG.lugar)}.`;
   $('cal-link').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE' +
-    '&text=' + enc(`Matrimonio de ${CONFIG.novio} y ${CONFIG.novia}`) +
+    '&text=' + enc(`Matrimonio de ${CONFIG.novia} y ${CONFIG.novio}`) +
     '&dates=' + CONFIG.calendario.inicio + '/' + CONFIG.calendario.fin +
     '&ctz=' + enc(CONFIG.zonaHoraria) +
     '&details=' + enc(detalles) +

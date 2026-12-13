@@ -1,6 +1,6 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//Francisco y Paola//Invitacion//ES
+PRODID:-//Paola y Francisco//Invitacion//ES
 CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
@@ -8,14 +8,14 @@ UID:matrimonio-francisco-paola@rdalbadie-bit.github.io
 DTSTAMP:20261120T120000Z
 DTSTART:20270306T200000Z
 DTEND:20270307T070000Z
-SUMMARY:Matrimonio de Francisco y Paola
+SUMMARY:Matrimonio de Paola y Francisco
 LOCATION:Fundo Las Pataguas\, S/N\, El Tabo
 DESCRIPTION:Ceremonia a las 17:00 y celebración en Fundo Las Pataguas\, El
   Tabo.\nInvitación: https://rdalbadie-bit.github.io/francisco-paola/
 URL:https://rdalbadie-bit.github.io/francisco-paola/
 BEGIN:VALARM
 ACTION:DISPLAY
-DESCRIPTION:Mañana es el matrimonio de Francisco y Paola
+DESCRIPTION:Mañana es el matrimonio de Paola y Francisco
 TRIGGER:-P1D
 END:VALARM
 END:VEVENT
