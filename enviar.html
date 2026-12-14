@@ -61,7 +61,12 @@
   }
   var texto = m[3];
   try { texto = encodeURIComponent(decodeURIComponent(texto)); } catch (e) { /* se usa tal como vino */ }
-  abrir.href = 'https://wa.me/' + m[2] + '?text=' + texto;
+  // En el celular, wa.me abre la aplicación en el chat. En el computador, wa.me muestra una página intermedia:
+  // se va directo a WhatsApp Web, que abre el chat con el mensaje escrito.
+  var movil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);   // iPad que se presenta como Mac
+  abrir.href = movil ? 'https://wa.me/' + m[2] + '?text=' + texto
+    : 'https://web.whatsapp.com/send?phone=' + m[2] + '&text=' + texto;
   abrir.hidden = false;
   document.getElementById('nota').hidden = false;
   // Saca el celular y el mensaje de la barra de direcciones y del historial

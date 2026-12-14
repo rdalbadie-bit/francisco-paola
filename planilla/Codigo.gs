@@ -18,6 +18,8 @@
  *  - doPost(respuesta)  -> guarda la confirmación de cada persona.
  *  - doPost({accion:'enviada', codigo, toque:1}) -> anota en Invitados (columna P) que se tocó "Enviar por
  *    WhatsApp" en enviar.html.
+ *  - doPost({accion:'abierta', codigo, toque:1}) -> anota en Invitados (columna Q) la primera vez que se tocó el
+ *    sello de la invitación desde ese link personal.
  */
 
 const LINK_BASE = 'https://rdalbadie-bit.github.io/francisco-paola/?i=';
@@ -379,6 +381,25 @@ function formulasInvitados_(inv) {
   inv.getRange('P1').setNote('Se llena sola: tocas "Enviar", y en la página que se abre, "Enviar por WhatsApp". Ahí queda ' +
     'la fecha y la celda "Enviar" se pinta verde. Si al final no mandaste el mensaje, borra la fecha.');
   reglaFormato_(inv, '$P2<>""', '=$P2<>""', inv.getRange('I2:I'), VERDE[0], VERDE[1]);
+
+  // Q "Abrió": primera vez que se abrió el sobre desde el link personal (lo anota la invitación).
+  if (inv.getMaxColumns() < 17) inv.insertColumnsAfter(inv.getMaxColumns(), 17 - inv.getMaxColumns());
+  inv.getRange('Q1').setValue('Abrió').setBackground('#3A5799').setFontColor('#ffffff').setFontWeight('bold').setWrap(true);
+  inv.getRange('Q2:Q').setNumberFormat('dd-mm-yyyy hh:mm');
+  inv.setColumnWidth(17, 120);
+  inv.getRange('Q1').setNote('Se llena sola: primera vez que alguien abrió el sobre desde el link personal de esta fila. ' +
+    'Si ustedes mismos abren el link de un invitado y tocan el sello, también queda anotado (se puede borrar).');
+
+  filtrosInvitados_(inv);
+}
+
+// Filtros en los títulos de Invitados, de A a Q (por ejemplo, "Invitado de" para ver solo los de cada novio).
+// Si ya hay un filtro que llega hasta Q, se deja como está, con lo que cada uno haya filtrado.
+function filtrosInvitados_(inv) {
+  const previo = inv.getFilter();
+  if (previo && previo.getRange().getLastColumn() >= 17) return;
+  if (previo) previo.remove();
+  inv.getRange(1, 1, inv.getMaxRows(), 17).createFilter();
 }
 
 // Confirmaciones: columna J "Estado". Si el código ya no está en Invitados (se borró o se cambió esa fila),
@@ -666,6 +687,7 @@ function doPost(e) {
     try { d = JSON.parse(cuerpo); } catch (x) { return json_({ ok: false, error: 'datos' }); }
     if (!d || typeof d !== 'object') return json_({ ok: false, error: 'datos' });
     if (d.accion === 'enviada') return marcaEnviada_(d.codigo, d.toque);   // tiene su propio límite: no gasta el de respuestas
+    if (d.accion === 'abierta') return marcaAbierta_(d.codigo, d.toque);   // ídem
     if (suma_('post') > 150) return json_({ ok: false, error: 'ocupado' });
     const codigo = normaliza_(d.codigo);
     const clave = normaliza_(d.clave);
@@ -732,6 +754,20 @@ function marcaEnviada_(c, toque) {
   const inv = buscaInvitado_(codigo);
   if (!inv) { suma_('enviada-falla'); return responde({ ok: false, error: 'invitacion' }); }
   SpreadsheetApp.getActive().getSheetByName('Invitados').getRange(inv.fila, 16).setValue(new Date());
+  return responde({ ok: true });
+}
+
+// La invitación avisa que alguien tocó el sello desde su link personal: se anota la primera vez en la columna Q.
+function marcaAbierta_(c, toque) {
+  const responde = o => json_(Object.assign({ accion: 'abierta' }, o));
+  if (toque !== 1) return responde({ ok: false, error: 'datos' });
+  const codigo = normaliza_(c);
+  if (!/^[a-z0-9]{4,20}$/.test(codigo)) return responde({ ok: false, error: 'invitacion' });
+  if (suma_('abierta') > 600 || contador_('abierta-falla') > 60) return responde({ ok: false, error: 'ocupado' });
+  const inv = buscaInvitado_(codigo);
+  if (!inv) { suma_('abierta-falla'); return responde({ ok: false, error: 'invitacion' }); }
+  const celda = SpreadsheetApp.getActive().getSheetByName('Invitados').getRange(inv.fila, 17);
+  if (!celda.getValue()) celda.setValue(new Date());
   return responde({ ok: true });
 }
 

@@ -1385,9 +1385,18 @@ html.js .reveal.in { opacity: 1; transform: none; }
     root.classList.remove('intro-on');
     lock(false);
   }
+  // La planilla anota en "Abrió" la primera vez que alguien toca el sello desde su link personal.
+  // Cargar la página no cuenta (hay programas y celulares que la cargan solos, sin que nadie la mire).
+  function avisaApertura() {
+    if (!codigo || !CONFIG.api) return;
+    const cuerpo = JSON.stringify({ accion: 'abierta', codigo, toque: 1 });
+    try { if (navigator.sendBeacon && navigator.sendBeacon(CONFIG.api, cuerpo)) return; } catch (e) {}
+    try { fetch(CONFIG.api, { method: 'POST', body: cuerpo, keepalive: true }).catch(() => {}); } catch (e) {}
+  }
   function openInvite() {
     if (opened) return;
     opened = true;
+    avisaApertura();
     if (Music.start()) {
       musicBtn.hidden = false;
       setMusicBtn(musicBtn.getAttribute('aria-pressed') !== 'false');
