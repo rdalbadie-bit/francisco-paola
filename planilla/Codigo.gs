@@ -6,6 +6,7 @@
  *  - Invitados: una fila por invitación (persona sola o con acompañante). Si las columnas de
  *    acompañante están vacías, la persona fue invitada sola. Si no se sabe el nombre del
  *    acompañante, escribir "Acompañante". El código, el link y el botón "Enviar" se crean solos.
+ *    Para enviar de a un clic: menú Invitación → Enviar invitaciones (barra lateral).
  *  - Confirmaciones: una fila por persona que responde.
  *  - Mensaje: textos de WhatsApp (se pueden editar).
  *  - Resumen: totales, alimentación y canciones.
@@ -53,6 +54,8 @@ const MSJ_SIN_NOMBRE = '¡Hola, {nombre} y acompañante! ¡Nos casamos! {novio} 
 /* ---------- Menú ---------- */
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Invitación')
+    .addItem('Enviar invitaciones', 'panelEnvio')
+    .addSeparator()
     .addItem('Crear códigos que falten', 'codigosFaltantes')
     .addSeparator()
     .addItem('Sugerir mesas', 'sugerirMesas')
@@ -622,6 +625,146 @@ function nuevoCodigo_() {
   for (let i = 0; i < 8; i++) s += a.charAt(parseInt(hex.substr(i * 2, 2), 16) % a.length);
   return s;
 }
+
+/* ---------- Panel de envío (barra lateral de la planilla, en el computador) ---------- */
+// Un clic en "Enviar" abre el chat de WhatsApp del invitado con el mensaje escrito y marca su fila. Las celdas de una
+// planilla no pueden abrir un link con un solo clic; los botones de esta barra sí. La primera vez Google pide permiso.
+function panelEnvio() {
+  SpreadsheetApp.getUi().showSidebar(HtmlService.createHtmlOutput(PANEL_HTML).setTitle('Enviar invitaciones'));
+}
+
+// El número con código de país, o '' si no calza. Misma regla que la fórmula de la columna "Enviar".
+function telefono_(s) {
+  const t = String(s == null ? '' : s).replace(/[^0-9]/g, '');
+  if (t.length === 9 && t[0] === '9') return '56' + t;
+  if (t.length === 11 && t.indexOf('569') === 0) return t;
+  if (t.indexOf('56') !== 0 && t.length >= 10 && t.length <= 15 && !(t.length === 10 && t[0] === '9')) return t;
+  return '';
+}
+
+// La lista para el panel: una fila por invitación, con su mensaje ya armado (textos de la hoja Mensaje).
+function panelInvitados() {
+  const ss = SpreadsheetApp.getActive();
+  const inv = ss.getSheetByName('Invitados');
+  const n = inv.getLastRow() - 1;
+  if (n < 1) return [];
+  const msj = ss.getSheetByName('Mensaje').getRange('B1:B3').getDisplayValues().map(r => r[0]);
+  const zona = ss.getSpreadsheetTimeZone();
+  const fecha = v => (v instanceof Date ? Utilities.formatDate(v, zona, 'dd-MM HH:mm') : String(v || '').trim());
+  return inv.getRange(2, 1, n, 17).getValues().map(r => {
+    const [codigo, de, nombre, apellido, acomp, apeAcomp, tel] = r.slice(0, 7).map(x => String(x).trim());
+    if (!nombre) return null;
+    const numero = telefono_(tel);
+    const problema = !de ? 'Falta "Invitado de"' : !codigo ? 'Falta el código' : !tel ? 'Falta el teléfono'
+      : !numero ? 'Revisar teléfono' : '';
+    let url = '';
+    if (!problema) {
+      const plantilla = !acomp && !apeAcomp ? msj[0] : (!acomp || /^acompa/i.test(acomp)) ? msj[2] : msj[1];
+      const texto = plantilla.split('{nombre}').join(nombre).split('{acompañante}').join(acomp)
+        .split('{novio}').join(de === 'Francisco' ? 'Paola' : 'Francisco').split('{link}').join(LINK_BASE + codigo);
+      url = 'https://web.whatsapp.com/send?phone=' + numero + '&text=' + encodeURIComponent(texto);
+    }
+    const otro = acomp || apeAcomp ? ' y ' + ((/^acompa/i.test(acomp) ? 'acompañante' : acomp) + ' ' + apeAcomp).trim() : '';
+    return { codigo, de, quien: (nombre + ' ' + apellido).trim() + otro, problema, url,
+      enviada: fecha(r[15]), abrio: fecha(r[16]) };
+  }).filter(Boolean);
+}
+
+// El panel avisa que se tocó "Enviar": la fecha queda en la columna P, igual que con enviar.html.
+function panelMarcar(codigo) {
+  const inv = buscaInvitado_(normaliza_(codigo));
+  if (!inv) return false;
+  SpreadsheetApp.getActive().getSheetByName('Invitados').getRange(inv.fila, 16).setValue(new Date());
+  return true;
+}
+
+const PANEL_HTML = `<!doctype html>
+<meta charset="utf-8">
+<style>
+  body { font: 13px Arial, sans-serif; color: #2f3126; margin: 0; padding: 0 2px 12px; }
+  .barra { position: sticky; top: 0; background: #fff; padding: 6px 0 8px; border-bottom: 1px solid #ddd; }
+  select { font: inherit; padding: 4px; width: 100%; margin-bottom: 6px; }
+  label { display: inline-block; margin-bottom: 4px; }
+  #cuenta { color: #636452; }
+  .fila { display: flex; align-items: center; gap: 8px; padding: 8px 4px; border-bottom: 1px solid #eee; }
+  .fila.lista { background: #DDE8CF; }
+  .datos { flex: 1; min-width: 0; }
+  .quien { font-weight: bold; }
+  .estado { color: #636452; font-size: 12px; }
+  .mal { color: #8A1C2B; }
+  .boton { background: #66684F; color: #fff; text-decoration: none; padding: 7px 14px; border-radius: 999px; white-space: nowrap; }
+  .otra { background: #fff; color: #525440; border: 1px solid #66684F; }
+  #actualizar { color: #1a5fb4; cursor: pointer; text-decoration: underline; float: right; }
+</style>
+<div class="barra">
+  <select id="de" aria-label="Invitados de">
+    <option value="">Invitados de los dos</option>
+    <option value="Francisco">Invitados de Francisco</option>
+    <option value="Paola">Invitados de Paola</option>
+  </select>
+  <label><input type="checkbox" id="faltan" checked> Solo las que faltan por enviar</label><br>
+  <span id="cuenta">Cargando…</span> <span id="actualizar">Actualizar</span>
+</div>
+<div id="lista"></div>
+<script>
+  var todos = [], recien = {};
+  var $ = function (id) { return document.getElementById(id); };
+  function crea(tag, clase, texto) {
+    var el = document.createElement(tag);
+    if (clase) el.className = clase;
+    if (texto) el.textContent = texto;
+    return el;
+  }
+  function pinta() {
+    var de = $('de').value, solo = $('faltan').checked;
+    var deEllos = todos.filter(function (i) { return !de || i.de === de; });
+    var enviadas = deEllos.filter(function (i) { return i.enviada; }).length;
+    var abiertas = deEllos.filter(function (i) { return i.abrio; }).length;
+    $('cuenta').textContent = (deEllos.length - enviadas) + ' por enviar · ' + enviadas + (enviadas === 1 ? ' enviada' : ' enviadas') +
+      ' · ' + abiertas + (abiertas === 1 ? ' abierta' : ' abiertas');
+    var lista = $('lista');
+    lista.textContent = '';
+    // Las que se acaban de enviar siguen a la vista (en verde) hasta tocar "Actualizar"
+    deEllos.filter(function (i) { return !solo || !i.enviada || recien[i.codigo]; }).forEach(function (i) {
+      var fila = crea('div', i.enviada ? 'fila lista' : 'fila');
+      var datos = crea('div', 'datos');
+      datos.appendChild(crea('div', 'quien', i.quien));
+      var partes = [];
+      if (i.enviada) partes.push('Enviada ' + i.enviada);
+      if (i.abrio) partes.push('Abrió ' + i.abrio);
+      if (i.problema) datos.appendChild(crea('div', 'estado mal', i.problema));
+      else datos.appendChild(crea('div', 'estado', partes.join(' · ') || 'Sin enviar'));
+      fila.appendChild(datos);
+      if (i.url) {
+        var a = crea('a', i.enviada ? 'boton otra' : 'boton', i.enviada ? 'Reenviar' : 'Enviar');
+        a.href = i.url;
+        a.target = 'whatsapp';
+        a.addEventListener('click', function () { setTimeout(function () { marca(i); }, 0); });
+        fila.appendChild(a);
+      }
+      lista.appendChild(fila);
+    });
+    if (!lista.firstChild) lista.appendChild(crea('p', 'estado', todos.length ? 'No queda ninguna por enviar aquí.' : 'No hay invitados en la lista.'));
+  }
+  function falla(e) { $('cuenta').textContent = 'No se pudo: ' + (e && e.message || e); }
+  function marca(i) {
+    google.script.run.withFailureHandler(falla).withSuccessHandler(function (ok) {
+      if (!ok) return falla('no se encontró esa invitación; toca Actualizar');
+      i.enviada = 'ahora';
+      recien[i.codigo] = true;
+      pinta();
+    }).panelMarcar(i.codigo);
+  }
+  function carga() {
+    $('cuenta').textContent = 'Cargando…';
+    recien = {};
+    google.script.run.withFailureHandler(falla).withSuccessHandler(function (r) { todos = r; pinta(); }).panelInvitados();
+  }
+  $('de').addEventListener('change', pinta);
+  $('faltan').addEventListener('change', pinta);
+  $('actualizar').addEventListener('click', carga);
+  carga();
+</script>`;
 
 /* ---------- Aplicación web (la usa la invitación) ---------- */
 const DIETAS = ['Ninguna', 'Vegetariano', 'Vegano', 'Celíaco'];
