@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://rdalbadie-bit.github.io/francisco-paola/">
 <meta property="og:title" content="Paola &amp; Francisco · Nos casamos">
 <meta property="og:description" content="Sábado 6 de marzo de 2027 · Fundo Las Pataguas, El Tabo. Abre la invitación y confirma tu asistencia.">
-<meta property="og:image" content="https://rdalbadie-bit.github.io/francisco-paola/preview.jpg?v=5">
+<meta property="og:image" content="https://rdalbadie-bit.github.io/francisco-paola/preview.jpg?v=6">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
 <style>
 /* Concepto: campestre chic en blanco, champagne, eucalipto, oliva, blush y rosa suave. Una tarjeta oliva de dos puertas con sello rosa,
    se abre hacia una secuencia de papeles de borde rasgado: portada con foto en marco cuadrado, programa, lugar,
-   vestimenta, regalos, una carta para confirmar y un cierre con foto. Flores de azahar como detalle. */
+   vestimenta, regalos, una carta para confirmar y un cierre con foto. Ramos de rosas y eucalipto en la portada. */
 :root {
   --cream: #F5E3D5;
   --paper: #F9F5F2;
@@ -199,36 +199,40 @@ figure { margin: 0; }
 .frame-line::before { inset: 14px; }
 .frame-line::after { inset: 18px; border-color: rgba(214, 162, 156, .45); }
 
-/* azahar */
-svg.azahar { display: block; overflow: visible; filter: drop-shadow(0 3px 3px rgba(52, 60, 42, .22)); }
+/* ramos de la portada */
+svg.ramo { position: absolute; z-index: 3; display: block; height: auto; overflow: visible; pointer-events: none; filter: drop-shadow(0 4px 5px rgba(84, 62, 54, .2)); }
+.ramo-a { left: -24px; top: -38px; width: 168px; }
+.ramo-b { right: -22px; bottom: -34px; width: 126px; transform: rotate(180deg); }
 
 /* portada */
-.hero { min-height: 100vh; min-height: 100svh; justify-content: center; padding: 40px 18px 28px; }
+.hero { min-height: 100vh; min-height: 100svh; justify-content: center; padding: 44px 18px 28px; overflow: hidden; }
 .hero-sheet { max-width: 420px; transition: opacity 1s ease, transform 1.2s cubic-bezier(.2, .75, .2, 1); }
-.card-hero { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 58px 30px 42px; }
-.hero-az { position: absolute; left: -30px; top: -40px; width: 150px; height: auto; z-index: 3; }
+.card-hero { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 76px 30px 54px; }
 .greet { font-style: italic; font-size: 1.25rem; color: var(--ink-soft); }
-.arch {   /* marco cuadrado de la foto */
+.arch {   /* marco cuadrado de la foto, con paspartú blanco y filo rosa */
   position: relative;
-  width: min(90%, 290px);
+  width: min(92%, 288px);
   aspect-ratio: 1 / 1;
-  border-radius: 0;
+  border: 8px solid #FFFCFB;
   overflow: hidden;
   background: #EFE0D8;
-  outline: 1px solid var(--rose);
-  outline-offset: 6px;
-  margin: 8px 0 6px;
+  box-shadow: 0 0 0 1px rgba(214, 162, 156, .9), 0 16px 28px -18px rgba(84, 62, 54, .55);
+  margin: 2px 0 8px;
 }
-.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; display: block; }
+/* tono cálido y suave para que la foto conviva con la paleta */
+.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; display: block; filter: saturate(.74) sepia(.16) brightness(1.05) contrast(.94); }
 .names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   font-family: var(--font-script);
-  font-size: clamp(2.7rem, 12.5vw, 3.4rem);
-  line-height: 1.1;
+  font-size: clamp(3rem, 14vw, 3.7rem);
+  line-height: 1;
   color: var(--accent);
   padding: 0 .2em;
-  text-wrap: balance;
 }
-.names .amp { font-family: var(--font-serif); font-style: italic; font-size: .6em; color: var(--rose-deep); }
+.names .amp { display: flex; align-items: center; gap: 14px; margin: 4px 0 2px; font-family: var(--font-serif); font-style: italic; font-size: .44em; line-height: 1; color: var(--rose-deep); }
+.names .amp::before, .names .amp::after { content: ""; width: 46px; height: 1px; background: var(--rose); }
 .hero-date { font-family: var(--font-serif); font-size: 1.3rem; letter-spacing: .08em; color: var(--ink); font-variant-numeric: lining-nums; }
 .hero-date b { font-weight: 500; color: var(--rose-deep); padding: 0 .35em; }
 .cue { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 18px; color: var(--ink-soft); }
@@ -482,11 +486,9 @@ html.js .reveal.in { opacity: 1; transform: none; }
 </head>
 <body>
 
-<!-- Definiciones compartidas: degradados (oro, hojas, pétalos) y el relieve del sello -->
+<!-- Definiciones compartidas: degradado de la cinta y el relieve del sello -->
 <svg class="fx-defs" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="leaf-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B1B4A4"/><stop offset=".55" stop-color="#8C8F7D"/><stop offset="1" stop-color="#6B6D57"/></linearGradient>
-    <radialGradient id="petal-g" cx=".3" cy=".35" r=".9"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#FBE9E5"/><stop offset="1" stop-color="#EFC3BB"/></radialGradient>
     <linearGradient id="ribbon-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#D6A29C"/><stop offset=".35" stop-color="#F4D0C7"/><stop offset=".6" stop-color="#C58B85"/><stop offset="1" stop-color="#E6B9B2"/></linearGradient>
     <filter id="fx-seal" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%">
       <feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="h"/>
@@ -521,11 +523,12 @@ html.js .reveal.in { opacity: 1; transform: none; }
 
     <section class="section hero" id="hero" aria-labelledby="names">
       <div class="sheet hero-sheet">
-        <svg class="azahar hero-az" data-azahar=".66" aria-hidden="true" focusable="false"></svg>
+        <svg class="ramo ramo-a" data-ramo viewBox="-10 -6 228 222" aria-hidden="true" focusable="false"></svg>
+        <svg class="ramo ramo-b" data-ramo viewBox="-10 -6 228 222" aria-hidden="true" focusable="false"></svg>
         <div class="deckle frame-line card-hero">
           <p class="label">Nos casamos</p>
           <div class="arch" id="arch"><img id="arch-img" alt="Paola y Francisco" src="foto.jpg?v=2"></div>
-          <h1 class="names" id="names">Paola <span style="white-space:nowrap"><span class="amp">&amp;</span> Francisco</span></h1>
+          <h1 class="names" id="names"><span>Paola</span> <span class="amp">&amp;</span> <span>Francisco</span></h1>
           <p class="hero-date">6<b>·</b>marzo<b>·</b>2027</p>
         </div>
       </div>
@@ -727,12 +730,6 @@ html.js .reveal.in { opacity: 1; transform: none; }
       d: `M${pt(...p0)}Q${pt(...p1)} ${pt(...p2)}`
     };
   }
-  const leafD = (x, y, len, ang, wid) => {
-    const c = Math.cos(ang), s = Math.sin(ang), w = len * wid;
-    const T = (u, v) => pt(x + u * c - v * s, y + u * s + v * c);
-    return { d: `M${T(0, 0)}C${T(len * .22, -w * .95)} ${T(len * .66, -w * .82)} ${T(len, 0)}C${T(len * .66, w * .82)} ${T(len * .22, w * .95)} ${T(0, 0)}Z`, mid: `M${T(len * .06, 0)}Q${T(len * .5, -w * .12)} ${T(len * .9, 0)}` };
-  };
-
   /* ===== Bordes de papel rasgado (recorte irregular calculado según el tamaño) ===== */
   function deckle(el, i) {
     const W = el.offsetWidth, H = el.offsetHeight;
@@ -749,42 +746,59 @@ html.js .reveal.in { opacity: 1; transform: none; }
     el.style.clipPath = `polygon(${pts.map(([x, y]) => `${f(x)}px ${f(y)}px`).join(',')})`;
   }
 
-  /* ===== Azahar (flor de naranjo) ===== */
-  function azaharSVG() {
-    let o = '<path d="M4,14 C50,22 94,44 148,94 C168,112 184,132 198,156" fill="none" stroke="#8D7D68" stroke-width="2.4" stroke-linecap="round"/>' +
-      '<path d="M94,44 C112,30 142,22 178,22" fill="none" stroke="#8D7D68" stroke-width="1.8" stroke-linecap="round"/>';
-    const leaves = [[38, 24, 48, -.38], [70, 36, 54, .72], [116, 64, 52, -.22], [140, 86, 50, 1.08], [108, 36, 42, -.55], [158, 24, 44, .12], [174, 124, 42, 1.2], [26, 18, 36, .6]];
-    leaves.forEach(([x, y, l, a]) => { const L = leafD(x, y, l, a, .36); o += `<path d="${L.d}" fill="url(#leaf-g)"/><path d="${L.mid}" fill="none" stroke="#E2E4DA" stroke-opacity=".6" stroke-width="1"/>`; });
-    const flower = (x, y, r, rot) => {
+  /* ===== Ramos de rosas y eucalipto ===== */
+  const TONOS = {   // borde, medio, centro, línea
+    rosa: ['#E4B5AF', '#D89E98', '#C98981', '#A66760'],
+    blush: ['#F8E1DB', '#F2CCC4', '#E8B6AE', '#C48C85'],
+    blanca: ['#FEFBF9', '#F7EDE7', '#EEDFD5', '#C9B2A6']
+  };
+  function rosa(x, y, r, tono, giro) {
+    const [c1, c2, c3, linea] = TONOS[tono];
+    const aro = (dist, radio, color, desfase) => {
       let s = '';
       for (let i = 0; i < 5; i++) {
-        const a = rot + i * 2 * Math.PI / 5;
-        const L = leafD(x, y, r, a, .52);
-        s += `<path d="${L.d}" fill="url(#petal-g)" stroke="#E2B6AE" stroke-width=".6"/>`;
-      }
-      s += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * .24)}" fill="#E8B7AF"/>`;
-      for (let i = 0; i < 9; i++) {
-        const a = rot + i * 2 * Math.PI / 9, [sx, sy] = pol(x, y, r * .48, a);
-        s += `<path d="M${pt(x, y)}L${pt(sx, sy)}" stroke="#D6A29C" stroke-width=".8"/><circle cx="${f(sx)}" cy="${f(sy)}" r="1" fill="#AE6E68"/>`;
+        const [px, py] = pol(x, y, r * dist, giro + desfase + i * 2 * Math.PI / 5);
+        s += `<circle cx="${f(px)}" cy="${f(py)}" r="${f(r * radio)}" fill="${color}" stroke="${linea}" stroke-opacity=".45" stroke-width=".7"/>`;
       }
       return s;
     };
-    const bud = (x, y, s, a) => {
-      const L = leafD(x, y, s * 2.2, a, .5);
-      const C = leafD(x, y, s * .9, a, .9);
-      return `<path d="${L.d}" fill="url(#petal-g)" stroke="#E2B6AE" stroke-width=".6"/><path d="${C.d}" fill="#8A8D7C"/>`;
-    };
-    o += flower(58, 22, 17, .3) + flower(132, 42, 15, 1.1) + flower(176, 106, 16, .7);
-    o += bud(186, 26, 7, -.25) + bud(96, 70, 6, 1.25) + bud(200, 152, 6.5, 1.0) + bud(12, 30, 6, 2.6);
+    let o = aro(.46, .55, c1, 0) + aro(.27, .43, c2, .63) + `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * .4)}" fill="${c3}"/>`;
+    for (let k = 0; k < 4; k++) {   // espiral del centro
+      const rk = r * (.36 - .078 * k), a = giro + k * 2.3;
+      o += `<path d="M${pt(...pol(x, y, rk, a))}A${f(rk)},${f(rk)} 0 1 1 ${pt(...pol(x, y, rk, a + 4.1))}" fill="none" stroke="${linea}" stroke-opacity=".75" stroke-width="1" stroke-linecap="round"/>`;
+    }
     return o;
   }
-  document.querySelectorAll('svg[data-azahar]').forEach(el => {
-    const s = +el.dataset.azahar || 1;
-    el.setAttribute('viewBox', '-10 -14 230 186');
-    el.setAttribute('width', String(Math.round(220 * s)));
-    el.setAttribute('height', String(Math.round(176 * s)));
-    el.innerHTML = azaharSVG();
-  });
+  function eucalipto(p0, p1, p2, n, r0) {   // rama con hojas redondas de a pares
+    const Q = quad(p0, p1, p2);
+    let o = `<path d="${Q.d}" fill="none" stroke="#8D8A74" stroke-width="1.6" stroke-linecap="round"/>`;
+    for (let i = 0; i < n; i++) {
+      const t = .24 + .72 * i / n, [x, y] = Q.P(t), a = Q.A(t), r = r0 * (1 - .42 * t);
+      for (const lado of [-1, 1]) {
+        const giro = a + lado * 1.2, [cx, cy] = pol(x, y, r * 1.02, giro);
+        o += `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(r)}" ry="${f(r * .84)}" transform="rotate(${f(giro * 180 / Math.PI)} ${f(cx)} ${f(cy)})" fill="${lado > 0 ? '#969D8A' : '#AFB5A3'}" fill-opacity=".95"/>` +
+          `<path d="M${pt(x, y)}L${pt(cx, cy)}" stroke="#77796A" stroke-opacity=".55" stroke-width=".8"/>`;
+      }
+    }
+    const [ex, ey] = Q.P(1);
+    return o + `<circle cx="${f(ex)}" cy="${f(ey)}" r="${f(r0 * .42)}" fill="#A5AC99"/>`;
+  }
+  function paniculata(x, y, ang, largo) {   // florcitas blancas sueltas
+    const R = rng(Math.round(x * 7 + y));
+    let o = '';
+    for (let i = 0; i < 6; i++) {
+      const [ex, ey] = pol(x, y, largo * (.6 + .4 * R()), ang + (R() - .5) * 1.1);
+      o += `<path d="M${pt(x, y)}L${pt(ex, ey)}" stroke="#9A957C" stroke-width=".7"/><circle cx="${f(ex)}" cy="${f(ey)}" r="3.2" fill="#FFFDFB" stroke="#D3BCB1" stroke-width=".7"/><circle cx="${f(ex)}" cy="${f(ey)}" r="1" fill="#D6A29C"/>`;
+    }
+    return o;
+  }
+  const ramo = eucalipto([62, 62], [122, 20], [208, 36], 6, 13) +
+    eucalipto([62, 62], [20, 120], [32, 206], 6, 13) +
+    eucalipto([62, 62], [92, 102], [132, 122], 3, 11) +
+    eucalipto([62, 62], [30, 38], [2, 12], 2, 11) +
+    paniculata(86, 54, -.5, 46) + paniculata(54, 86, 2.05, 46) + paniculata(80, 80, .75, 40) +
+    rosa(104, 45, 20, 'blush', .4) + rosa(43, 106, 19, 'blanca', 1.1) + rosa(62, 60, 31, 'rosa', .2) + rosa(96, 86, 10, 'blanca', 2);
+  document.querySelectorAll('svg[data-ramo]').forEach(el => { el.innerHTML = ramo; });
 
   /* ===== Sello de lacre dorado con flor ===== */
   const dpr = clamp(window.devicePixelRatio || 1, 1, 3);
