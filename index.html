@@ -331,10 +331,9 @@ html.intro-on .hero-sheet { opacity: 0; transform: translateY(18px) scale(.97); 
 .venue-time { font-family: var(--font-label); font-size: .78rem; letter-spacing: .24em; color: var(--gold-deep); }
 
 /* vestimenta */
-.attire { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 330px; margin: 10px 0 4px; }
-.attire figure { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.attire svg { width: 100%; max-width: 140px; height: auto; filter: drop-shadow(0 8px 8px rgba(60, 48, 28, .16)); }
-.attire figcaption { font-family: var(--font-script); font-size: 1.9rem; line-height: 1.1; color: var(--accent); }
+.looks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; width: 100%; max-width: 340px; margin: 12px 0 2px; }
+.looks img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; outline: 1px solid var(--gold); outline-offset: 4px; }
+.looks p { font-family: var(--font-script); font-size: 1.9rem; line-height: 1.1; color: var(--accent); }
 
 /* regalos */
 .gift-svg { width: min(62%, 220px); height: auto; margin: 10px 0 4px; filter: drop-shadow(0 12px 12px rgba(50, 40, 30, .18)); }
@@ -490,8 +489,6 @@ html.js .reveal.in { opacity: 1; transform: none; }
     <linearGradient id="gold-soft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E8BF"/><stop offset="1" stop-color="#CDAA62"/></linearGradient>
     <linearGradient id="leaf-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AA585"/><stop offset=".55" stop-color="#707D5B"/><stop offset="1" stop-color="#4C5839"/></linearGradient>
     <radialGradient id="petal-g" cx=".3" cy=".35" r=".9"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F6F3EC"/><stop offset="1" stop-color="#DED7C8"/></radialGradient>
-    <linearGradient id="navy-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#76664A"/><stop offset="1" stop-color="#493C28"/></linearGradient>
-    <linearGradient id="dress-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8DBC4"/><stop offset=".5" stop-color="#ABB394"/><stop offset="1" stop-color="#87906E"/></linearGradient>
     <linearGradient id="ribbon-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8C9470"/><stop offset=".35" stop-color="#C4C9A9"/><stop offset=".6" stop-color="#788160"/><stop offset="1" stop-color="#ABB28E"/></linearGradient>
     <filter id="fx-seal" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%">
       <feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="h"/>
@@ -590,34 +587,15 @@ html.js .reveal.in { opacity: 1; transform: none; }
 
     <section class="section reveal" aria-labelledby="h-vestimenta">
       <p class="label">Código de vestimenta</p>
-      <h2 class="h2" id="h-vestimenta"><span>Formal</span><em>relajado</em></h2>
-      <div class="attire">
-        <figure>
-          <svg viewBox="0 0 120 180" aria-hidden="true" focusable="false">
-            <path d="M60,22 V14 a6,6 0 1 1 6,-6" fill="none" stroke="#9A8F7E" stroke-width="2" stroke-linecap="round"/>
-            <path d="M18,44 L60,22 L102,44" fill="none" stroke="#9A8F7E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M22,44 L46,30 L60,64 L74,30 L98,44 L104,158 L71,164 L60,104 L49,164 L16,158 Z" fill="url(#navy-g)"/>
-            <path d="M49,32 L60,64 L71,32 L66,30 L60,40 L54,30 Z" fill="#F7F3EA"/>
-            <path d="M46,30 L56,86 L60,64 Z" fill="#87775A"/>
-            <path d="M74,30 L64,86 L60,64 Z" fill="#87775A"/>
-            <path d="M54,40 L60,44 L66,40 L66,47 L60,44 L54,47 Z" fill="#2F2617"/>
-            <circle cx="60" cy="98" r="2" fill="#DCCFAF"/><circle cx="60" cy="112" r="2" fill="#DCCFAF"/>
-            <path d="M80,74 l12,-2" stroke="#F7F3EA" stroke-width="2.4" stroke-linecap="round"/>
-          </svg>
-          <figcaption>Ellos</figcaption>
-        </figure>
-        <figure>
-          <svg viewBox="0 0 120 180" aria-hidden="true" focusable="false">
-            <path d="M60,22 V14 a6,6 0 1 1 6,-6" fill="none" stroke="#9A8F7E" stroke-width="2" stroke-linecap="round"/>
-            <path d="M18,44 L60,22 L102,44" fill="none" stroke="#9A8F7E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M44,36 L48,62 M76,36 L72,62" stroke="#ABB394" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M46,60 Q60,68 74,60 L77,88 Q60,93 43,88 Z" fill="url(#dress-g)"/>
-            <path d="M43,88 Q60,93 77,88 C86,112 96,140 104,170 Q60,180 16,170 C24,140 34,112 43,88 Z" fill="url(#dress-g)"/>
-            <path d="M52,94 C48,120 42,146 36,170 M62,95 C62,122 62,148 62,174 M72,94 C78,120 84,146 90,170" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.4"/>
-            <path d="M44,88 Q60,94 76,88" fill="none" stroke="#87906E" stroke-width="2.2"/>
-          </svg>
-          <figcaption>Ellas</figcaption>
-        </figure>
+      <h2 class="h2" id="h-vestimenta"><span>Boho</span><em>Chic</em></h2>
+      <p class="lead-i">Telas livianas, tonos tierra y mucha comodidad.</p>
+      <div class="looks">
+        <img src="img/boho-ella-1.jpg" width="480" height="640" loading="lazy" alt="Vestido largo floreado y sombrero">
+        <img src="img/boho-el-1.jpg" width="480" height="640" loading="lazy" alt="Camisa blanca, suspensores y pantalón beige">
+        <img src="img/boho-ella-2.jpg" width="480" height="640" loading="lazy" alt="Vestidos largos de flores">
+        <img src="img/boho-el-2.jpg" width="480" height="640" loading="lazy" alt="Camisa celeste y suspensores café">
+        <p>Ellas</p>
+        <p>Ellos</p>
       </div>
       <p class="small soft" data-s="Es en el campo: puedes venir con zapatillas." data-p="Es en el campo: pueden venir con zapatillas.">Es en el campo: puedes venir con zapatillas.</p>
     </section>
