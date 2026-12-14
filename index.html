@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://rdalbadie-bit.github.io/francisco-paola/">
 <meta property="og:title" content="Paola &amp; Francisco · Nos casamos">
 <meta property="og:description" content="Sábado 6 de marzo de 2027 · Fundo Las Pataguas, El Tabo. Abre la invitación y confirma tu asistencia.">
-<meta property="og:image" content="https://rdalbadie-bit.github.io/francisco-paola/preview.jpg?v=9">
+<meta property="og:image" content="https://rdalbadie-bit.github.io/francisco-paola/preview.jpg?v=10">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <script>document.documentElement.classList.add('js', 'intro-on');</script>
 <style>
 /* Concepto: campestre chic en blanco, champagne, eucalipto, oliva, blush y rosa suave. Una tarjeta oliva de dos puertas con sello rosa,
-   se abre hacia una secuencia de papeles de borde rasgado: portada con foto de bordes suaves, programa, lugar,
+   se abre hacia una secuencia de papeles de borde rasgado: portada con foto en marco cuadrado, programa, lugar,
    vestimenta, regalos, una carta para confirmar y un cierre con foto. Ramos de flores (fotos) y eucalipto en la portada. */
 :root {
   --cream: #F5E3D5;
@@ -211,13 +211,15 @@ img.ramo { position: absolute; z-index: 3; display: block; height: auto; pointer
 .hero-sheet { max-width: 420px; transition: opacity 1s ease, transform 1.2s cubic-bezier(.2, .75, .2, 1); }
 .card-hero { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 70px 24px 60px; }
 .greet { font-style: italic; font-size: 1.25rem; color: var(--ink-soft); }
-.arch {   /* foto sin marco: los bordes se desvanecen en el papel */
+.arch {   /* marco cuadrado de la foto, con paspartú blanco y filo rosa */
   position: relative;
-  width: min(100%, 312px);
+  width: min(96%, 296px);
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  -webkit-mask: url(img/mascara-foto.png) center / 100% 100% no-repeat;
-  mask: url(img/mascara-foto.png) center / 100% 100% no-repeat;
+  border: 8px solid #FFFCFB;
+  background: #EFE0D8;
+  box-shadow: 0 0 0 1px rgba(214, 162, 156, .9), 0 16px 28px -18px rgba(84, 62, 54, .55);
+  margin: 2px 0 8px;
 }
 /* tono cálido y suave para que la foto conviva con la paleta */
 .arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; display: block; filter: saturate(.8) sepia(.12) brightness(1.04) contrast(.96); }
