@@ -339,11 +339,15 @@ html.intro-on .hero-sheet { opacity: 0; transform: translateY(18px) scale(.97); 
 
 /* carrusel de momentos */
 .carrusel { width: min(100%, 340px); display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 10px; }
-.car-stage { display: grid; width: 100%; padding: 10px; background: #FFFCFB; box-shadow: 0 14px 24px -14px rgba(84, 62, 54, .45), 0 0 0 1px rgba(96, 72, 62, .06); transform: rotate(1deg); touch-action: pan-y; }
-.car-slide { grid-area: 1 / 1; margin: 0; opacity: 0; transition: opacity .7s ease; }
+.car-stage { display: grid; width: 100%; padding: 10px; background: #FFFCFB; box-shadow: 0 14px 24px -14px rgba(84, 62, 54, .45), 0 0 0 1px rgba(96, 72, 62, .06); transform: rotate(1deg); touch-action: pan-y; cursor: pointer; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+.car-slide {grid-area: 1 / 1; margin: 0; opacity: 0; transition: opacity .7s ease; }
 .car-slide.on { opacity: 1; }
-.car-slide img { display: block; width: 100%; height: auto; }
+.car-slide img { display: block; width: 100%; height: auto; pointer-events: none; }
 .car-slide figcaption { font-family: var(--font-script); font-size: clamp(1.75rem, 7.6vw, 2.05rem); line-height: 1.15; color: var(--accent); padding: 10px 2px 0; text-wrap: balance; }
+.car-nav { display: flex; align-items: center; justify-content: center; gap: 8px; }
+.car-arrow { flex: none; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--accent); border-radius: 50%; background: #FFFCFB; color: var(--accent); cursor: pointer; }
+.car-arrow svg { width: 18px; height: 18px; }
+.car-arrow:active { background: var(--accent); color: #FFFCFB; }
 .car-dots { display: flex; gap: 2px; }
 .car-dots button { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
 .car-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--rose-deep); opacity: .3; transition: opacity .3s ease, transform .3s ease; }
@@ -583,12 +587,17 @@ html.js .reveal.in { opacity: 1; transform: none; }
         <div class="car-stage">
           <figure class="car-slide on"><img src="img/momento-1.jpg" width="1000" height="1000" loading="lazy" alt="Sonriendo en la piscina, con los cerros al fondo"><figcaption>Contigo, todo brilla más</figcaption></figure>
           <figure class="car-slide"><img src="img/momento-2.jpg" width="1000" height="1000" loading="lazy" alt="Abrazados sobre las rocas, junto al mar"><figcaption>Mi lugar favorito es a tu lado</figcaption></figure>
+          <figure class="car-slide"><img src="img/momento-7.jpg" width="1000" height="1000" loading="lazy" alt="Ella sobre sus hombros, tomados de las manos frente al mar"><figcaption>Juntos llegamos más alto</figcaption></figure>
           <figure class="car-slide"><img src="img/momento-3.jpg" width="1000" height="1000" loading="lazy" alt="Riendo abrazados en una pizzería"><figcaption>Reír contigo, el mejor plan</figcaption></figure>
           <figure class="car-slide"><img src="img/momento-4.jpg" width="1000" height="1000" loading="lazy" alt="Abrazados en la costanera, frente a la playa"><figcaption>Siempre de tu mano</figcaption></figure>
           <figure class="car-slide"><img src="img/momento-5.jpg" width="1000" height="1000" loading="lazy" alt="Tomando un café al sol"><figcaption>La vida sabe mejor contigo</figcaption></figure>
           <figure class="car-slide"><img src="img/momento-6.jpg" width="1000" height="1000" loading="lazy" alt="Selfie sonriendo en un restaurante"><figcaption>Y ahora, para toda la vida</figcaption></figure>
         </div>
-        <div class="car-dots"></div>
+        <div class="car-nav">
+          <button type="button" class="car-arrow" data-paso="-1" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <div class="car-dots"></div>
+          <button type="button" class="car-arrow" data-paso="1" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
       </div>
     </section>
 
@@ -885,13 +894,14 @@ html.js .reveal.in { opacity: 1; transform: none; }
   /* ===== Carrusel de momentos: cambia cada 2 segundos mientras está a la vista ===== */
   (() => {
     const car = $('carrusel'), fotos = [...car.querySelectorAll('.car-slide')], puntos = car.querySelector('.car-dots');
-    let actual = 0, reloj = null, visible = false, x0 = null;
+    const escena = car.querySelector('.car-stage');
+    let actual = 0, reloj = null, visible = false, sostenida = false, x0 = 0;
     const muestra = n => {
       actual = (n + fotos.length) % fotos.length;
       fotos.forEach((foto, i) => { foto.classList.toggle('on', i === actual); foto.setAttribute('aria-hidden', i !== actual); });
       [...puntos.children].forEach((b, i) => b.setAttribute('aria-current', i === actual));
     };
-    const arranca = () => { clearInterval(reloj); if (visible) reloj = setInterval(() => muestra(actual + 1), 2000); };
+    const arranca = () => { clearInterval(reloj); if (visible && !sostenida) reloj = setInterval(() => muestra(actual + 1), 2000); };
     fotos.forEach((_, i) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -899,13 +909,18 @@ html.js .reveal.in { opacity: 1; transform: none; }
       b.addEventListener('click', () => { muestra(i); arranca(); });
       puntos.appendChild(b);
     });
-    // deslizar con el dedo para avanzar o volver
-    car.addEventListener('pointerdown', e => { x0 = e.clientX; });
-    car.addEventListener('pointerup', e => {
-      if (x0 !== null && Math.abs(e.clientX - x0) > 40) { muestra(actual + (e.clientX < x0 ? 1 : -1)); arranca(); }
-      x0 = null;
-    });
-    car.addEventListener('dragstart', e => e.preventDefault());
+    car.querySelectorAll('.car-arrow').forEach(b => b.addEventListener('click', () => { muestra(actual + +b.dataset.paso); arranca(); }));
+    // con el dedo sobre la foto se detiene; al soltar sigue, y si además se deslizó, avanza o vuelve
+    escena.addEventListener('pointerdown', e => { sostenida = true; x0 = e.clientX; arranca(); });
+    const suelta = e => {
+      if (!sostenida) return;
+      sostenida = false;
+      if (e.type === 'pointerup' && Math.abs(e.clientX - x0) > 40) muestra(actual + (e.clientX < x0 ? 1 : -1));
+      arranca();
+    };
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => escena.addEventListener(t, suelta));
+    escena.addEventListener('contextmenu', e => e.preventDefault());   // mantener apretado no abre el menú de la imagen
+    escena.addEventListener('dragstart', e => e.preventDefault());
     muestra(0);
     if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; arranca(); }, { threshold: .4 }).observe(car);
     else { visible = true; arranca(); }
