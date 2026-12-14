@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Paola &amp; Francisco</title>
 <meta name="description" content="Te invitamos a nuestro matrimonio. Sábado 6 de marzo de 2027 · Fundo Las Pataguas, El Tabo.">
-<meta name="theme-color" content="#F2EADF">
+<meta name="theme-color" content="#E4DDC7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CL">
 <meta property="og:url" content="https://rdalbadie-bit.github.io/francisco-paola/">
 <meta property="og:title" content="Paola &amp; Francisco · Nos casamos">
 <meta property="og:description" content="Sábado 6 de marzo de 2027 · Fundo Las Pataguas, El Tabo. Abre la invitación y confirma tu asistencia.">
-<meta property="og:image" content="https://rdalbadie-bit.github.io/francisco-paola/preview.jpg?v=2">
+<meta property="og:image" content="https://rdalbadie-bit.github.io/francisco-paola/preview.jpg?v=3">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -23,20 +23,20 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Jost:wght@400;500&family=Pinyon+Script&display=swap">
 <script>document.documentElement.classList.add('js', 'intro-on');</script>
 <style>
-/* Concepto: azul francés y oro sobre papel crema. Una tarjeta azul de dos puertas, con follaje dorado y sello de lacre,
+/* Concepto: campestre chic en oliva, salvia, lino y madera. Una tarjeta oliva de dos puertas, lisa, con sello de lacre dorado,
    se abre hacia una secuencia de papeles de borde rasgado: portada con foto en arco, calendario, programa, lugar,
    vestimenta, regalos, una carta para confirmar y un cierre con foto. Flores de azahar como detalle. */
 :root {
-  --cream: #F2EADF;
-  --paper: #F9F4EB;
-  --ink: #3A4361;
-  --ink-soft: #686D84;
-  --blue: #4D6DB5;
-  --blue-deep: #3A5799;
-  --blue-soft: #9BB0DC;
-  --gold: #C3A15F;
-  --gold-deep: #9E7D3D;
-  --line: rgba(58, 67, 97, .16);
+  --cream: #E4DDC7;
+  --paper: #F8F4E9;
+  --ink: #3D3828;
+  --ink-soft: #6C6550;
+  --accent: #66603F;
+  --accent-deep: #4D472D;
+  --accent-soft: #B4B493;
+  --gold: #B8975F;
+  --gold-deep: #876738;
+  --line: rgba(61, 56, 40, .16);
   --shadow: rgba(60, 48, 36, .2);
 
   --font-script: "Pinyon Script", "Snell Roundhand", "Segoe Script", cursive;
@@ -79,10 +79,10 @@ figure { margin: 0; }
     var(--weave),
     var(--grain),
     radial-gradient(80% 50% at 20% 0%, rgba(255, 252, 245, .9), transparent 70%),
-    radial-gradient(70% 50% at 100% 100%, rgba(226, 214, 196, .5), transparent 70%);
+    radial-gradient(70% 50% at 100% 100%, rgba(196, 188, 156, .55), transparent 70%);
 }
 
-/* ---------- Apertura: tarjeta azul de dos puertas ---------- */
+/* ---------- Apertura: tarjeta oliva de dos puertas ---------- */
 .intro {
   position: fixed;
   inset: 0;
@@ -99,16 +99,15 @@ figure { margin: 0; }
   transition: opacity .9s ease;
 }
 .intro.gone { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .9s ease, visibility 0s .9s; }
-.intro-az { position: absolute; left: -18px; top: -16px; width: min(44vw, 200px); height: auto; }
 .intro-top { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.intro-top .to { font-family: var(--font-script); font-size: clamp(2.3rem, 10vw, 2.9rem); line-height: 1.15; color: var(--blue); padding: 0 .2em; }
+.intro-top .to { font-family: var(--font-script); font-size: clamp(2.3rem, 10vw, 2.9rem); line-height: 1.15; color: var(--accent); padding: 0 .2em; }
 .gate {
   position: relative;
   width: min(74vw, 320px);
   aspect-ratio: 1 / 1.42;
   perspective: 1600px;
   cursor: pointer;
-  filter: drop-shadow(0 18px 22px rgba(40, 52, 90, .28)) drop-shadow(0 2px 3px rgba(40, 52, 90, .2));
+  filter: drop-shadow(0 18px 22px rgba(56, 46, 24, .28)) drop-shadow(0 2px 3px rgba(56, 46, 24, .2));
   -webkit-tap-highlight-color: transparent;
 }
 .gate-inner { position: absolute; inset: 0; background-color: var(--paper); background-image: var(--grain), radial-gradient(60% 50% at 50% 50%, #FFF8E4, transparent 80%); }
@@ -117,15 +116,13 @@ figure { margin: 0; }
   top: 0;
   bottom: 0;
   width: 50%;
-  background-color: #4E6FB6;
+  background-color: #6B6240;
   background-image: var(--grain-light), linear-gradient(160deg, rgba(255, 255, 255, .1), rgba(0, 0, 0, .1));
   transition: transform 1.25s cubic-bezier(.5, 0, .2, 1), opacity .45s ease .85s;
   will-change: transform;
 }
-.door svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .door-l { left: 0; transform-origin: 0 50%; box-shadow: inset -6px 0 10px -8px rgba(0, 0, 0, .4); }
 .door-r { right: 0; transform-origin: 100% 50%; box-shadow: inset 6px 0 10px -8px rgba(0, 0, 0, .4); }
-.door-r svg { transform: scaleX(-1); }
 .gate.open .door-l { transform: rotateY(-118deg); opacity: 0; }
 .gate.open .door-r { transform: rotateY(118deg); opacity: 0; }
 .seal {
@@ -162,7 +159,7 @@ figure { margin: 0; }
 .intro-top .to span { display: block; }
 .intro-top .to.largo { font-size: clamp(1.9rem, 8vw, 2.3rem); }
 .intro-mesa { position: relative; margin: -6px 0 -4px; text-align: center; line-height: 1; transition: opacity .25s; }
-.intro-mesa small { display: block; font-family: var(--font-script); font-size: 1.9rem; color: var(--blue); }
+.intro-mesa small { display: block; font-family: var(--font-script); font-size: 1.9rem; color: var(--accent); }
 .intro-mesa b { display: block; font-size: 3rem; font-weight: 600; color: var(--gold-deep); }
 .intro-mesa.largo b { font-size: 2rem; }
 .intro.opening .intro-mesa { opacity: 0; }
@@ -188,7 +185,7 @@ figure { margin: 0; }
   font-size: clamp(2.3rem, 10.5vw, 2.85rem);
   font-weight: 600;
   line-height: 1.04;
-  color: var(--blue);
+  color: var(--accent);
 }
 .h2 em { font-style: italic; font-weight: 500; }
 .small { font-size: 1.08rem; line-height: 1.5; }
@@ -198,9 +195,9 @@ figure { margin: 0; }
 /* papel de borde rasgado (el recorte lo calcula el script) */
 .sheet { position: relative; width: 100%; filter: drop-shadow(0 12px 16px rgba(60, 48, 36, .16)) drop-shadow(0 1px 2px rgba(60, 48, 36, .14)); }
 .sheet > .deckle { position: relative; background-color: var(--paper); background-image: var(--grain); }
-.frame-line::before, .frame-line::after { content: ""; position: absolute; pointer-events: none; border: 1px solid rgba(195, 161, 95, .55); }
+.frame-line::before, .frame-line::after { content: ""; position: absolute; pointer-events: none; border: 1px solid rgba(184, 151, 95, .55); }
 .frame-line::before { inset: 14px; }
-.frame-line::after { inset: 18px; border-color: rgba(195, 161, 95, .3); }
+.frame-line::after { inset: 18px; border-color: rgba(184, 151, 95, .3); }
 
 /* azahar */
 svg.azahar { display: block; overflow: visible; filter: drop-shadow(0 3px 3px rgba(40, 50, 30, .22)); }
@@ -227,7 +224,7 @@ svg.azahar { display: block; overflow: visible; filter: drop-shadow(0 3px 3px rg
   font-family: var(--font-script);
   font-size: clamp(2.7rem, 12.5vw, 3.4rem);
   line-height: 1.1;
-  color: var(--blue);
+  color: var(--accent);
   padding: 0 .2em;
   text-wrap: balance;
 }
@@ -242,8 +239,8 @@ html.intro-on .hero-sheet { opacity: 0; transform: translateY(18px) scale(.97); 
 
 /* aviso de vista previa */
 .proto { padding: 0 22px; font-family: var(--font-label); font-size: .78rem; line-height: 1.7; color: var(--ink-soft); text-align: center; text-wrap: balance; }
-.proto-tag { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: var(--blue); color: #fff; font-size: .62rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
-.proto a { color: var(--blue-deep); text-underline-offset: 3px; white-space: nowrap; }
+.proto-tag { display: inline-block; margin-right: 6px; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: #fff; font-size: .62rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; }
+.proto a { color: var(--accent-deep); text-underline-offset: 3px; white-space: nowrap; }
 
 /* guarda la fecha */
 .big-date { display: flex; flex-direction: column; align-items: center; line-height: 1; margin: 4px 0 6px; }
@@ -252,13 +249,13 @@ html.intro-on .hero-sheet { opacity: 0; transform: translateY(18px) scale(.97); 
   font-size: clamp(7rem, 34vw, 9rem);
   font-weight: 600;
   line-height: .9;
-  background: linear-gradient(180deg, #EBD7A2 0%, #C9A55C 52%, #9C7A39 100%);
+  background: linear-gradient(180deg, #D6BB87 0%, #AD8A52 52%, #7B5C31 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   filter: drop-shadow(0 2px 1px rgba(110, 84, 30, .25));
 }
-.big-month { margin-top: -.15em; font-family: var(--font-script); font-size: clamp(2.6rem, 12vw, 3.2rem); line-height: 1.2; color: var(--blue); padding: 0 .2em; }
+.big-month { margin-top: -.15em; font-family: var(--font-script); font-size: clamp(2.6rem, 12vw, 3.2rem); line-height: 1.2; color: var(--accent); padding: 0 .2em; }
 .big-year { font-family: var(--font-label); font-size: .78rem; letter-spacing: .4em; color: var(--ink-soft); }
 .count-lead { font-style: italic; font-size: 1.15rem; color: var(--ink-soft); margin-top: 18px; }
 .count-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; width: 100%; max-width: 340px; }
@@ -270,11 +267,11 @@ html.intro-on .hero-sheet { opacity: 0; transform: translateY(18px) scale(.97); 
   padding: 12px 2px 10px;
   border-radius: 10px;
   background: #FFFDF9;
-  box-shadow: 0 8px 18px -12px rgba(58, 67, 97, .45), 0 0 0 1px rgba(77, 109, 181, .12);
+  box-shadow: 0 8px 18px -12px rgba(61, 56, 40, .45), 0 0 0 1px rgba(102, 96, 63, .12);
 }
 .tag span { font-size: clamp(1.7rem, 8vw, 2.1rem); line-height: 1.05; font-weight: 600; color: var(--ink); font-variant-numeric: lining-nums tabular-nums; }
 .tag small { font-family: var(--font-label); font-size: .58rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
-.count-done { font-style: italic; font-size: 1.5rem; color: var(--blue); }
+.count-done { font-style: italic; font-size: 1.5rem; color: var(--accent); }
 
 /* botones */
 .btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; margin-top: 6px; }
@@ -285,9 +282,9 @@ html.intro-on .hero-sheet { opacity: 0; transform: translateY(18px) scale(.97); 
   gap: 8px;
   min-height: 46px;
   padding: 10px 22px;
-  border: 1px solid var(--blue);
+  border: 1px solid var(--accent);
   border-radius: 999px;
-  background: var(--blue);
+  background: var(--accent);
   color: #FFFFFF;
   font-family: var(--font-label);
   font-size: .72rem;
@@ -296,22 +293,22 @@ html.intro-on .hero-sheet { opacity: 0; transform: translateY(18px) scale(.97); 
   text-transform: uppercase;
   text-decoration: none;
   cursor: pointer;
-  box-shadow: 0 8px 16px -8px rgba(58, 87, 153, .7);
+  box-shadow: 0 8px 16px -8px rgba(60, 52, 24, .55);
   transition: background-color .2s, color .2s, transform .2s;
   -webkit-tap-highlight-color: transparent;
 }
-.btn:hover { background: var(--blue-deep); border-color: var(--blue-deep); }
+.btn:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 .btn svg { width: 17px; height: 17px; flex: none; }
-.btn-ghost { background: transparent; color: var(--blue); box-shadow: none; }
-.btn-ghost:hover { background: var(--blue); color: #fff; }
+.btn-ghost { background: transparent; color: var(--accent); box-shadow: none; }
+.btn-ghost:hover { background: var(--accent); color: #fff; }
 .btn-row .btn { flex: 1 1 130px; max-width: 200px; padding-inline: 14px; letter-spacing: .1em; }
 .btn-wide { width: 100%; }
 
 /* programa */
 .timeline { position: relative; display: grid; gap: 22px; margin: 18px 0 0; padding: 0 0 0 30px; list-style: none; text-align: left; }
-.timeline::before { content: ""; position: absolute; left: 7px; top: .7em; bottom: .7em; width: 1px; background: linear-gradient(var(--blue-soft), rgba(155, 176, 220, .3)); }
+.timeline::before { content: ""; position: absolute; left: 7px; top: .7em; bottom: .7em; width: 1px; background: linear-gradient(var(--accent-soft), rgba(180, 180, 147, .3)); }
 .timeline li { position: relative; }
 .timeline li::before {
   content: "";
@@ -322,10 +319,10 @@ html.intro-on .hero-sheet { opacity: 0; transform: translateY(18px) scale(.97); 
   height: 15px;
   border-radius: 50%;
   background: var(--paper);
-  border: 1px solid var(--blue);
-  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 8px var(--blue);
+  border: 1px solid var(--accent);
+  box-shadow: inset 0 0 0 3px var(--paper), inset 0 0 0 8px var(--accent);
 }
-.t-name { font-style: italic; font-size: 1.6rem; line-height: 1.2; color: var(--blue); }
+.t-name { font-style: italic; font-size: 1.6rem; line-height: 1.2; color: var(--accent); }
 
 /* lugar */
 .photo-card { width: min(100%, 330px); margin: 14px 0 6px; padding: 9px 9px 9px; background: #FFFDF9; box-shadow: 0 14px 24px -14px rgba(50, 40, 30, .45), 0 0 0 1px rgba(60, 48, 36, .06); transform: rotate(-1.4deg); }
@@ -336,8 +333,8 @@ html.intro-on .hero-sheet { opacity: 0; transform: translateY(18px) scale(.97); 
 /* vestimenta */
 .attire { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 330px; margin: 10px 0 4px; }
 .attire figure { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.attire svg { width: 100%; max-width: 140px; height: auto; filter: drop-shadow(0 8px 8px rgba(40, 50, 80, .16)); }
-.attire figcaption { font-family: var(--font-script); font-size: 1.9rem; line-height: 1.1; color: var(--blue); }
+.attire svg { width: 100%; max-width: 140px; height: auto; filter: drop-shadow(0 8px 8px rgba(60, 48, 28, .16)); }
+.attire figcaption { font-family: var(--font-script); font-size: 1.9rem; line-height: 1.1; color: var(--accent); }
 
 /* regalos */
 .gift-svg { width: min(62%, 220px); height: auto; margin: 10px 0 4px; filter: drop-shadow(0 12px 12px rgba(50, 40, 30, .18)); }
@@ -345,8 +342,8 @@ html.intro-on .hero-sheet { opacity: 0; transform: translateY(18px) scale(.97); 
 /* confirmación como carta */
 .letter-sheet { max-width: 420px; margin-top: 10px; }
 .letter { padding: 38px 26px 30px; text-align: left; }
-.letter-to { font-family: var(--font-script); font-size: 2rem; line-height: 1.2; color: var(--blue); margin-bottom: 14px; }
-.seats { font-style: italic; color: var(--blue-deep); }
+.letter-to { font-family: var(--font-script); font-size: 2rem; line-height: 1.2; color: var(--accent); margin-bottom: 14px; }
+.seats { font-style: italic; color: var(--accent-deep); }
 .rsvp form { display: grid; gap: 20px; }
 .field { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
 .field > label, .field > legend { padding: 0; font-family: var(--font-label); font-size: .66rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-soft); }
@@ -355,19 +352,19 @@ html.intro-on .hero-sheet { opacity: 0; transform: translateY(18px) scale(.97); 
 .rsvp input[type="text"], .rsvp select, .rsvp textarea {
   width: 100%;
   padding: 10px 12px;
-  border: 1px solid rgba(58, 67, 97, .2);
+  border: 1px solid rgba(61, 56, 40, .2);
   border-radius: 8px;
   background-color: #FFFDF9;
   color: var(--ink);
   font: inherit;
   font-size: 1.12rem;
 }
-.rsvp input[type="text"]:focus, .rsvp select:focus, .rsvp textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(77, 109, 181, .18); }
+.rsvp input[type="text"]:focus, .rsvp select:focus, .rsvp textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(102, 96, 63, .18); }
 .rsvp select {
   -webkit-appearance: none;
   appearance: none;
   padding-right: 34px;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234D6DB5' stroke-width='1.5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2366603F' stroke-width='1.5'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 12px center;
   cursor: pointer;
@@ -384,20 +381,20 @@ html.intro-on .hero-sheet { opacity: 0; transform: translateY(18px) scale(.97); 
   justify-content: center;
   min-height: 48px;
   padding: 8px 10px;
-  border: 1px solid rgba(58, 67, 97, .22);
+  border: 1px solid rgba(61, 56, 40, .22);
   border-radius: 10px;
   background: #FFFDF9;
   font-size: 1.08rem;
   text-align: center;
   transition: background-color .2s, color .2s, border-color .2s;
 }
-.opt input:checked + span { border-color: var(--blue); background: var(--blue); color: #fff; }
+.opt input:checked + span { border-color: var(--accent); background: var(--accent); color: #fff; }
 .opt input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 3px; }
 .form-error { font-style: italic; color: #B0475B; text-align: center; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 #personas { display: grid; gap: 14px; }
-.persona { display: grid; gap: 12px; padding: 16px 12px; border: 1px solid rgba(58, 67, 97, .16); border-radius: 12px; background: rgba(255, 253, 249, .65); }
-.persona-nombre { font-family: var(--font-script); font-size: 1.9rem; line-height: 1.15; text-align: center; color: var(--blue); overflow-wrap: anywhere; }
+.persona { display: grid; gap: 12px; padding: 16px 12px; border: 1px solid rgba(61, 56, 40, .16); border-radius: 12px; background: rgba(255, 253, 249, .65); }
+.persona-nombre { font-family: var(--font-script); font-size: 1.9rem; line-height: 1.15; text-align: center; color: var(--accent); overflow-wrap: anywhere; }
 .p-nombres { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .p-ayuda { grid-column: 1 / -1; font-size: .95rem; font-style: italic; color: var(--ink-soft); text-align: center; }
 .p-detalle { display: grid; gap: 10px; }
@@ -409,10 +406,10 @@ html.intro-on .hero-sheet { opacity: 0; transform: translateY(18px) scale(.97); 
 .rsvp .btn:disabled { opacity: .6; cursor: wait; }
 .note { font-size: .95rem; color: var(--ink-soft); text-align: center; }
 .gracias { display: grid; gap: 10px; justify-items: center; text-align: center; }
-.gracias .g-titulo { font-family: var(--font-script); font-size: 2.3rem; line-height: 1.2; color: var(--blue); }
+.gracias .g-titulo { font-family: var(--font-script); font-size: 2.3rem; line-height: 1.2; color: var(--accent); }
 .resumen-resp { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
-.resumen-resp b { font-weight: 600; color: var(--blue-deep); }
-.link-btn { background: none; border: 0; padding: 8px; font: inherit; font-style: italic; color: var(--blue-deep); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.resumen-resp b { font-weight: 600; color: var(--accent-deep); }
+.link-btn { background: none; border: 0; padding: 8px; font: inherit; font-style: italic; color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .hint { font-size: .98rem; line-height: 1.5; color: var(--ink-soft); }
 .sel { color: var(--ink); white-space: nowrap; -webkit-user-select: all; user-select: all; font-variant-numeric: lining-nums; }
 
@@ -429,8 +426,8 @@ html.intro-on .hero-sheet { opacity: 0; transform: translateY(18px) scale(.97); 
   overflow: hidden;
   text-align: center;
   color: #FFFDF8;
-  background-color: #2E2A2A;
-  background-image: linear-gradient(180deg, rgba(20, 22, 38, .05) 30%, rgba(20, 22, 38, .72) 85%), url("img/fondo-faroles.jpg");
+  background-color: #2C2618;
+  background-image: linear-gradient(180deg, rgba(34, 26, 14, .05) 30%, rgba(34, 26, 14, .72) 85%), url("img/fondo-faroles.jpg");
   background-size: cover;
   background-position: center;
 }
@@ -455,9 +452,9 @@ html.intro-on .hero-sheet { opacity: 0; transform: translateY(18px) scale(.97); 
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: var(--blue);
+  background: var(--accent);
   color: #fff;
-  box-shadow: 0 8px 18px -6px rgba(40, 60, 110, .6);
+  box-shadow: 0 8px 18px -6px rgba(56, 48, 24, .6);
   cursor: pointer;
 }
 .music svg { width: 20px; height: 20px; }
@@ -489,11 +486,11 @@ html.js .reveal.in { opacity: 1; transform: none; }
   <defs>
     <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F3E2AE"/><stop offset=".42" stop-color="#C9A455"/><stop offset=".7" stop-color="#E9D08E"/><stop offset="1" stop-color="#A98540"/></linearGradient>
     <linearGradient id="gold-soft" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F6E8BF"/><stop offset="1" stop-color="#CDAA62"/></linearGradient>
-    <linearGradient id="leaf-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6E9A58"/><stop offset=".55" stop-color="#3F6B3B"/><stop offset="1" stop-color="#2A4E2C"/></linearGradient>
+    <linearGradient id="leaf-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9AA585"/><stop offset=".55" stop-color="#707D5B"/><stop offset="1" stop-color="#4C5839"/></linearGradient>
     <radialGradient id="petal-g" cx=".3" cy=".35" r=".9"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F6F3EC"/><stop offset="1" stop-color="#DED7C8"/></radialGradient>
-    <linearGradient id="navy-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#40528A"/><stop offset="1" stop-color="#25325A"/></linearGradient>
-    <linearGradient id="dress-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C3D2F0"/><stop offset=".5" stop-color="#94AEE2"/><stop offset="1" stop-color="#6F8FCF"/></linearGradient>
-    <linearGradient id="ribbon-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6E8ED3"/><stop offset=".35" stop-color="#A9BFEA"/><stop offset=".6" stop-color="#5D7FC6"/><stop offset="1" stop-color="#8FA9E0"/></linearGradient>
+    <linearGradient id="navy-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#76664A"/><stop offset="1" stop-color="#493C28"/></linearGradient>
+    <linearGradient id="dress-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D8DBC4"/><stop offset=".5" stop-color="#ABB394"/><stop offset="1" stop-color="#87906E"/></linearGradient>
+    <linearGradient id="ribbon-g" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8C9470"/><stop offset=".35" stop-color="#C4C9A9"/><stop offset=".6" stop-color="#788160"/><stop offset="1" stop-color="#ABB28E"/></linearGradient>
     <filter id="fx-seal" color-interpolation-filters="sRGB" x="-5%" y="-5%" width="110%" height="110%">
       <feGaussianBlur in="SourceAlpha" stdDeviation="1.3" result="h"/>
       <feDiffuseLighting in="h" data-ss="3" surfaceScale="3" diffuseConstant="1.27" lighting-color="#C9A45C" result="d"><feDistantLight azimuth="225" elevation="52"/></feDiffuseLighting>
@@ -508,15 +505,14 @@ html.js .reveal.in { opacity: 1; transform: none; }
 <div class="linen" aria-hidden="true"></div>
 
 <div class="intro" id="intro">
-  <svg class="azahar intro-az" data-azahar="1.25" aria-hidden="true" focusable="false"></svg>
   <div class="intro-top">
     <p class="label" id="env-label">Una invitación</p>
     <p class="to" id="env-to">para ti</p>
   </div>
   <div class="gate" id="gate">
     <div class="gate-inner deckle" data-deckle="trbl"></div>
-    <div class="door door-l deckle" data-deckle="tbl" data-foil></div>
-    <div class="door door-r deckle" data-deckle="trb" data-foil></div>
+    <div class="door door-l deckle" data-deckle="tbl"></div>
+    <div class="door door-r deckle" data-deckle="trb"></div>
     <button type="button" class="seal" id="seal" aria-label="Abrir la invitación" data-seal></button>
   </div>
   <p class="intro-hint label">Toca el sello para abrir</p>
@@ -600,10 +596,10 @@ html.js .reveal.in { opacity: 1; transform: none; }
             <path d="M18,44 L60,22 L102,44" fill="none" stroke="#9A8F7E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M22,44 L46,30 L60,64 L74,30 L98,44 L104,158 L71,164 L60,104 L49,164 L16,158 Z" fill="url(#navy-g)"/>
             <path d="M49,32 L60,64 L71,32 L66,30 L60,40 L54,30 Z" fill="#F7F3EA"/>
-            <path d="M46,30 L56,86 L60,64 Z" fill="#4C5F98"/>
-            <path d="M74,30 L64,86 L60,64 Z" fill="#4C5F98"/>
-            <path d="M54,40 L60,44 L66,40 L66,47 L60,44 L54,47 Z" fill="#1F2948"/>
-            <circle cx="60" cy="98" r="2" fill="#B9C3E0"/><circle cx="60" cy="112" r="2" fill="#B9C3E0"/>
+            <path d="M46,30 L56,86 L60,64 Z" fill="#87775A"/>
+            <path d="M74,30 L64,86 L60,64 Z" fill="#87775A"/>
+            <path d="M54,40 L60,44 L66,40 L66,47 L60,44 L54,47 Z" fill="#2F2617"/>
+            <circle cx="60" cy="98" r="2" fill="#DCCFAF"/><circle cx="60" cy="112" r="2" fill="#DCCFAF"/>
             <path d="M80,74 l12,-2" stroke="#F7F3EA" stroke-width="2.4" stroke-linecap="round"/>
           </svg>
           <figcaption>Ellos</figcaption>
@@ -612,11 +608,11 @@ html.js .reveal.in { opacity: 1; transform: none; }
           <svg viewBox="0 0 120 180" aria-hidden="true" focusable="false">
             <path d="M60,22 V14 a6,6 0 1 1 6,-6" fill="none" stroke="#9A8F7E" stroke-width="2" stroke-linecap="round"/>
             <path d="M18,44 L60,22 L102,44" fill="none" stroke="#9A8F7E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M44,36 L48,62 M76,36 L72,62" stroke="#94AEE2" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M44,36 L48,62 M76,36 L72,62" stroke="#ABB394" stroke-width="2.2" stroke-linecap="round"/>
             <path d="M46,60 Q60,68 74,60 L77,88 Q60,93 43,88 Z" fill="url(#dress-g)"/>
             <path d="M43,88 Q60,93 77,88 C86,112 96,140 104,170 Q60,180 16,170 C24,140 34,112 43,88 Z" fill="url(#dress-g)"/>
             <path d="M52,94 C48,120 42,146 36,170 M62,95 C62,122 62,148 62,174 M72,94 C78,120 84,146 90,170" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.4"/>
-            <path d="M44,88 Q60,94 76,88" fill="none" stroke="#6F8FCF" stroke-width="2.2"/>
+            <path d="M44,88 Q60,94 76,88" fill="none" stroke="#87906E" stroke-width="2.2"/>
           </svg>
           <figcaption>Ellas</figcaption>
         </figure>
@@ -633,11 +629,11 @@ html.js .reveal.in { opacity: 1; transform: none; }
         <path d="M14,148 L90,84 M206,148 L130,84" fill="none" stroke="#EAE1D1" stroke-width="1.2"/>
         <rect x="102" y="26" width="16" height="122" fill="url(#ribbon-g)" opacity=".95"/>
         <rect x="14" y="80" width="192" height="14" fill="url(#ribbon-g)" opacity=".95"/>
-        <path d="M110,87 C92,64 70,58 64,70 C58,84 84,92 110,88 Z" fill="#7C9AD8"/>
-        <path d="M110,87 C128,64 150,58 156,70 C162,84 136,92 110,88 Z" fill="#6A8AD0"/>
-        <path d="M108,90 C100,104 92,118 84,132 L94,128 L98,138 C104,122 110,106 112,92 Z" fill="#5C7CC4"/>
-        <path d="M112,90 C120,104 128,118 136,132 L126,128 L122,138 C116,122 110,106 108,92 Z" fill="#7895D4"/>
-        <ellipse cx="110" cy="88" rx="9" ry="7.5" fill="#4D6DB5"/>
+        <path d="M110,87 C92,64 70,58 64,70 C58,84 84,92 110,88 Z" fill="#9BA37F"/>
+        <path d="M110,87 C128,64 150,58 156,70 C162,84 136,92 110,88 Z" fill="#8C956F"/>
+        <path d="M108,90 C100,104 92,118 84,132 L94,128 L98,138 C104,122 110,106 112,92 Z" fill="#7B845F"/>
+        <path d="M112,90 C120,104 128,118 136,132 L126,128 L122,138 C116,122 110,106 108,92 Z" fill="#949D77"/>
+        <ellipse cx="110" cy="88" rx="9" ry="7.5" fill="#66603F"/>
       </svg>
       <p class="small soft" data-s="Si además quieres hacernos un regalo, armamos nuestra lista en Mi Lista de Novios." data-p="Si además quieren hacernos un regalo, armamos nuestra lista en Mi Lista de Novios.">Si además quieres hacernos un regalo, armamos nuestra lista en Mi Lista de Novios.</p>
       <div class="btn-row"><a class="btn" id="gift-link" href="https://milistadenovios.cl/lista/44840" target="_blank" rel="noopener">Ver lista de novios</a></div>
@@ -772,54 +768,12 @@ html.js .reveal.in { opacity: 1; transform: none; }
     el.style.clipPath = `polygon(${pts.map(([x, y]) => `${f(x)}px ${f(y)}px`).join(',')})`;
   }
 
-  /* ===== Follaje dorado de las puertas ===== */
-  function goldFlower(x, y, r, rot) {
-    let o = '';
-    for (let i = 0; i < 5; i++) {
-      const a = rot + i * 2 * Math.PI / 5, [px, py] = pol(x, y, r * .55, a);
-      o += `<ellipse cx="${f(px)}" cy="${f(py)}" rx="${f(r * .55)}" ry="${f(r * .32)}" transform="rotate(${f(a * 180 / Math.PI)} ${f(px)} ${f(py)})" fill="url(#gold-soft)" stroke="#A98540" stroke-width=".5"/>`;
-    }
-    return o + `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r * .26)}" fill="#B08A43"/>`;
-  }
-  function foilSVG(W, H) {
-    const s = W / 160, cx = W, cy = H / 2;
-    let o = '';
-    for (const dir of [-1, 1]) {
-      const Q = quad([cx - 30 * s, cy + dir * 10 * s], [W * .16, cy + dir * H * .04], [W * .44, cy + dir * H * .31]);
-      o += `<path d="${Q.d}" fill="none" stroke="url(#gold)" stroke-width="${f(1.6 * s)}" stroke-linecap="round"/>`;
-      for (let i = 0; i < 9; i++) {
-        const t = .08 + i * .1, [x, y] = Q.P(t), a = Q.A(t);
-        for (const side of [-1, 1]) {
-          const L = leafD(x, y, (23 - 7 * t) * s, a + side * .62, .32);
-          o += `<path d="${L.d}" fill="url(#gold)"/><path d="${L.mid}" fill="none" stroke="#8E6D30" stroke-opacity=".55" stroke-width=".6"/>`;
-        }
-        if (i === 2 || i === 6) {
-          const [fx, fy] = pol(x, y, 13 * s, a - dir * 1.4);
-          o += `<path d="M${pt(x, y)}L${pt(fx, fy)}" stroke="url(#gold)" stroke-width="${f(.9 * s)}"/>` + goldFlower(fx, fy, 7 * s, i);
-        }
-      }
-      const [ex, ey] = Q.P(1);
-      o += goldFlower(ex, ey, 6 * s, 1);
-    }
-    // ramita corta que nace del sello hacia afuera
-    o += goldFlower(cx - 46 * s, cy, 6.5 * s, .4);
-    o += `<path d="M${pt(cx - 30 * s, cy)}L${pt(cx - 40 * s, cy)}" stroke="url(#gold)" stroke-width="${f(1 * s)}"/>`;
-    return `<svg viewBox="0 0 ${W} ${H}" aria-hidden="true" focusable="false">${o}</svg>`;
-  }
-  function foil(el) {
-    const W = el.offsetWidth, H = el.offsetHeight;
-    if (!W || !H || (W === +el.dataset.fw && H === +el.dataset.fh)) return;
-    el.dataset.fw = W;
-    el.dataset.fh = H;
-    el.innerHTML = foilSVG(W, H);
-  }
-
   /* ===== Azahar (flor de naranjo) ===== */
   function azaharSVG() {
-    let o = '<path d="M4,14 C50,22 94,44 148,94 C168,112 184,132 198,156" fill="none" stroke="#6C6A45" stroke-width="2.4" stroke-linecap="round"/>' +
-      '<path d="M94,44 C112,30 142,22 178,22" fill="none" stroke="#6C6A45" stroke-width="1.8" stroke-linecap="round"/>';
+    let o = '<path d="M4,14 C50,22 94,44 148,94 C168,112 184,132 198,156" fill="none" stroke="#7C6B48" stroke-width="2.4" stroke-linecap="round"/>' +
+      '<path d="M94,44 C112,30 142,22 178,22" fill="none" stroke="#7C6B48" stroke-width="1.8" stroke-linecap="round"/>';
     const leaves = [[38, 24, 48, -.38], [70, 36, 54, .72], [116, 64, 52, -.22], [140, 86, 50, 1.08], [108, 36, 42, -.55], [158, 24, 44, .12], [174, 124, 42, 1.2], [26, 18, 36, .6]];
-    leaves.forEach(([x, y, l, a]) => { const L = leafD(x, y, l, a, .36); o += `<path d="${L.d}" fill="url(#leaf-g)"/><path d="${L.mid}" fill="none" stroke="#B7CF9C" stroke-opacity=".6" stroke-width="1"/>`; });
+    leaves.forEach(([x, y, l, a]) => { const L = leafD(x, y, l, a, .36); o += `<path d="${L.d}" fill="url(#leaf-g)"/><path d="${L.mid}" fill="none" stroke="#D6DCC3" stroke-opacity=".6" stroke-width="1"/>`; });
     const flower = (x, y, r, rot) => {
       let s = '';
       for (let i = 0; i < 5; i++) {
@@ -837,7 +791,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
     const bud = (x, y, s, a) => {
       const L = leafD(x, y, s * 2.2, a, .5);
       const C = leafD(x, y, s * .9, a, .9);
-      return `<path d="${L.d}" fill="url(#petal-g)" stroke="#D3CBBA" stroke-width=".6"/><path d="${C.d}" fill="#5F8A4A"/>`;
+      return `<path d="${L.d}" fill="url(#petal-g)" stroke="#D3CBBA" stroke-width=".6"/><path d="${C.d}" fill="#76845E"/>`;
     };
     o += flower(58, 22, 17, .3) + flower(132, 42, 15, 1.1) + flower(176, 106, 16, .7);
     o += bud(186, 26, 7, -.25) + bud(96, 70, 6, 1.25) + bud(200, 152, 6.5, 1.0) + bud(12, 30, 6, 2.6);
@@ -882,26 +836,24 @@ html.js .reveal.in { opacity: 1; transform: none; }
   }
   document.querySelectorAll('[data-seal]').forEach(el => el.insertAdjacentHTML('afterbegin', sealSVG()));
 
-  /* ===== Bordes y follaje: se recalculan si cambia el tamaño ===== */
+  /* ===== Bordes: se recalculan si cambia el tamaño ===== */
   const deckles = Array.from(document.querySelectorAll('.deckle'));
-  const foils = Array.from(document.querySelectorAll('[data-foil]'));
   function layoutAll(list) {
     list.forEach(el => {
       const i = deckles.indexOf(el);
       if (i >= 0) deckle(el, i);
-      if (el.hasAttribute('data-foil')) foil(el);
     });
   }
-  layoutAll([...deckles, ...foils]);
+  layoutAll(deckles);
   if ('ResizeObserver' in window) {
     let pending = new Set(), raf = 0;
     const ro = new ResizeObserver(entries => {
       entries.forEach(e => pending.add(e.target));
       if (!raf) raf = requestAnimationFrame(() => { raf = 0; layoutAll([...pending]); pending = new Set(); });
     });
-    [...deckles, ...foils].forEach(el => ro.observe(el));
+    deckles.forEach(el => ro.observe(el));
   } else {
-    window.addEventListener('resize', () => layoutAll([...deckles, ...foils]));
+    window.addEventListener('resize', () => layoutAll(deckles));
   }
 
   /* ===== Foto de portada ===== */
