@@ -12,7 +12,7 @@
 <meta property="og:url" content="https://rdalbadie-bit.github.io/francisco-paola/">
 <meta property="og:title" content="Paola &amp; Francisco · Nos casamos">
 <meta property="og:description" content="Sábado 6 de marzo de 2027 · Fundo Las Pataguas, El Tabo. Abre la invitación y confirma tu asistencia.">
-<meta property="og:image" content="https://rdalbadie-bit.github.io/francisco-paola/preview.jpg?v=3">
+<meta property="og:image" content="https://rdalbadie-bit.github.io/francisco-paola/preview.jpg?v=4">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -24,7 +24,7 @@
 <script>document.documentElement.classList.add('js', 'intro-on');</script>
 <style>
 /* Concepto: campestre chic en oliva, salvia, lino y madera. Una tarjeta oliva de dos puertas, lisa, con sello de lacre dorado,
-   se abre hacia una secuencia de papeles de borde rasgado: portada con foto en arco, calendario, programa, lugar,
+   se abre hacia una secuencia de papeles de borde rasgado: portada con foto en marco cuadrado, programa, lugar,
    vestimenta, regalos, una carta para confirmar y un cierre con foto. Flores de azahar como detalle. */
 :root {
   --cream: #E4DDC7;
@@ -208,18 +208,18 @@ svg.azahar { display: block; overflow: visible; filter: drop-shadow(0 3px 3px rg
 .card-hero { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 58px 30px 42px; }
 .hero-az { position: absolute; left: -30px; top: -40px; width: 150px; height: auto; z-index: 3; }
 .greet { font-style: italic; font-size: 1.25rem; color: var(--ink-soft); }
-.arch {
+.arch {   /* marco cuadrado de la foto */
   position: relative;
-  width: min(68%, 236px);
-  aspect-ratio: 3 / 4;
-  border-radius: 999px 999px 6px 6px;
+  width: min(90%, 290px);
+  aspect-ratio: 1 / 1;
+  border-radius: 0;
   overflow: hidden;
   background: #E7DED0;
   outline: 1px solid var(--gold);
   outline-offset: 6px;
   margin: 8px 0 6px;
 }
-.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; display: block; }
+.arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 10%; display: block; }
 .names {
   font-family: var(--font-script);
   font-size: clamp(2.7rem, 12.5vw, 3.4rem);
