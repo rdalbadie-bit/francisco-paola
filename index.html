@@ -342,7 +342,9 @@ html.intro-on .hero-sheet { opacity: 0; transform: translateY(18px) scale(.97); 
 /* confirmación como carta */
 .letter-sheet { max-width: 420px; margin-top: 10px; }
 .letter { padding: 38px 26px 30px; text-align: left; }
-.letter-to { font-family: var(--font-script); font-size: 2rem; line-height: 1.2; color: var(--accent); margin-bottom: 14px; }
+.letter-intro { margin-bottom: 20px; text-align: center; }
+.letter-title { font-family: var(--font-script); font-size: 2.2rem; line-height: 1.2; color: var(--accent); text-wrap: balance; }
+.letter-msg { margin-top: 10px; font-size: 1.14rem; line-height: 1.45; text-wrap: balance; }
 .seats { font-style: italic; color: var(--accent-deep); }
 .rsvp form { display: grid; gap: 20px; }
 .field { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
@@ -646,7 +648,10 @@ html.js .reveal.in { opacity: 1; transform: none; }
       <p class="seats" id="seats" hidden></p>
       <div class="sheet letter-sheet">
         <div class="deckle frame-line letter">
-          <p class="letter-to">Queridos Paola y Francisco:</p>
+          <div class="letter-intro" id="letter-intro">
+            <p class="letter-title" data-s="¡Queremos celebrar contigo!" data-p="¡Queremos celebrar con ustedes!">¡Queremos celebrar contigo!</p>
+            <p class="letter-msg" data-s="Este día no sería lo mismo sin ti. Confirmar te toma un minuto y nos ayuda a preparar todo para recibirte." data-p="Este día no sería lo mismo sin ustedes. Confirmar les toma un minuto y nos ayuda a preparar todo para recibirlos.">Este día no sería lo mismo sin ti. Confirmar te toma un minuto y nos ayuda a preparar todo para recibirte.</p>
+          </div>
           <form id="rsvp-form" novalidate>
             <div id="personas"></div>
             <div id="cancion-block">
@@ -655,7 +660,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
             </div>
             <p class="form-error" id="f-error" role="alert" hidden></p>
             <button type="submit" class="btn btn-wide" id="send">Enviar confirmación</button>
-            <p class="note">Tu respuesta les llega directo a Paola y Francisco.</p>
+            <p class="note" data-s="Tu respuesta les llega directo a Paola y Francisco." data-p="Su respuesta les llega directo a Paola y Francisco.">Tu respuesta les llega directo a Paola y Francisco.</p>
           </form>
           <div class="gracias" id="gracias" tabindex="-1" role="status" hidden>
             <p class="g-titulo" id="gracias-titulo">¡Gracias!</p>
@@ -1140,6 +1145,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
     if (cancion) linea('Canción: ', cancion);
     $('otra').textContent = pareja ? 'Cambiar nuestra respuesta' : 'Cambiar mi respuesta';
     textoPlazo(true);
+    $('letter-intro').hidden = true;   // ya respondió: sin la invitación a confirmar
     form.hidden = true;
     $('gracias').hidden = false;
     if (modo !== 'previa') $('gracias').focus();
@@ -1230,6 +1236,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
   $('otra').addEventListener('click', () => {
     limpiaError();
     $('gracias').hidden = true;
+    $('letter-intro').hidden = false;
     form.hidden = false;
     send.focus();
   });
