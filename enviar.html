@@ -60,7 +60,14 @@
     return;
   }
   var texto = m[3];
-  try { texto = encodeURIComponent(decodeURIComponent(texto)); } catch (e) { /* se usa tal como vino */ }
+  try { texto = encodeURIComponent(decodeURIComponent(texto)); } catch (e) {
+    estado.className = 'mal';
+    estado.textContent = 'El mensaje de este link no se pudo leer. Vuelve a la planilla y toca "Enviar" otra vez.';
+    return;
+  }
+  // Se muestra a quién se va a escribir, para notar si el link fue cambiado o tiene otro número
+  var numero = /^569\d{8}$/.test(m[2]) ? '+56 9 ' + m[2].slice(3, 7) + ' ' + m[2].slice(7) : '+' + m[2];
+  estado.textContent = 'Se abrirá el chat con ' + numero + ', con el mensaje ya escrito.';
   // En el celular, wa.me abre la aplicación en el chat. En el computador, wa.me muestra una página intermedia:
   // se va directo a WhatsApp Web, que abre el chat con el mensaje escrito.
   var movil = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
@@ -74,10 +81,13 @@
 
   // Al tocar: se avisa a la planilla con sendBeacon (sigue aunque la página se vaya) y el link abre WhatsApp
   // en el mismo toque, así el celular abre la aplicación directo.
+  var avisado = false;
   abrir.addEventListener('click', function () {
     var cuerpo = JSON.stringify({ accion: 'enviada', codigo: m[1], toque: 1 });
     var ok = false;
-    if (!API) return;
+    if (!API || avisado) return;          // un segundo toque seguido solo vuelve a abrir WhatsApp, sin avisar otra vez
+    avisado = true;
+    setTimeout(function () { avisado = false; }, 5000);
     try { ok = navigator.sendBeacon && navigator.sendBeacon(API, cuerpo); } catch (e) { ok = false; }
     if (!ok) {
       try { fetch(API, { method: 'POST', body: cuerpo, keepalive: true }); } catch (e) { /* se puede anotar a mano */ }

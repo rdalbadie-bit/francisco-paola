@@ -1,0 +1,9 @@
+# Este repositorio es público (GitHub Pages): los datos de los invitados nunca se suben.
+*.xlsx
+*.xls
+*.xlsm
+*.ods
+*.csv
+
+# Archivos de prueba temporales
+/_*

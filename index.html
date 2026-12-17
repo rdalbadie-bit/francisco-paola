@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
 <title>Paola &amp; Francisco</title>
 <meta name="description" content="Te invitamos a nuestro matrimonio. Sábado 6 de marzo de 2027 · Fundo Las Pataguas, El Tabo.">
 <meta name="theme-color" content="#F5E3D5">
@@ -898,7 +899,8 @@ html.js .reveal.in { opacity: 1; transform: none; }
       fotos.forEach((foto, i) => { foto.classList.toggle('on', i === actual); foto.setAttribute('aria-hidden', i !== actual); });
       [...puntos.children].forEach((b, i) => b.setAttribute('aria-current', i === actual));
     };
-    const arranca = () => { clearInterval(reloj); if (visible && !sostenida) reloj = setInterval(() => muestra(actual + 1), 2000); };
+    // Con "reducir movimiento" activado en el celular no avanza solo: se cambia con las flechas, los puntos o deslizando.
+    const arranca = () => { clearInterval(reloj); if (visible && !sostenida && !reduce) reloj = setInterval(() => muestra(actual + 1), 2000); };
     fotos.forEach((_, i) => {
       const b = document.createElement('button');
       b.type = 'button';
@@ -1012,7 +1014,9 @@ html.js .reveal.in { opacity: 1; transform: none; }
         gate.parentNode.insertBefore(caja, gate);
       }
 
-      $('seats').textContent = pareja ? 'Reservamos 2 lugares para ustedes.' : 'Reservamos 1 lugar para ti.';
+      // La mesa también queda escrita aquí, abajo: si el sobre ya se abrió cuando llegó el dato, no se pierde.
+      $('seats').textContent = (pareja ? 'Reservamos 2 lugares para ustedes.' : 'Reservamos 1 lugar para ti.') +
+        (mesa ? (pareja ? ' Su mesa: ' : ' Tu mesa: ') + mesa + '.' : '');
       $('seats').hidden = false;
       aplicaPlural();
       textoPlazo(false);
@@ -1050,6 +1054,12 @@ html.js .reveal.in { opacity: 1; transform: none; }
         q('.p-otro').value = det === 'sin detalle' ? '' : det;
       } else if (dieta) {
         q('.p-dieta').value = dieta;
+      } else if (codigo && p.asiste !== 'no') {
+        // La alimentación guardada no viaja por el link (es un dato de salud): en vez de pedir elegirla otra vez,
+        // y arriesgar a borrar una alergia, se ofrece mantenerla. El servidor la toma de la respuesta anterior.
+        const sel = q('.p-dieta');
+        sel.add(new Option('Mantener la que indiqué antes', 'mantener'), sel.options[1]);
+        sel.value = 'mantener';
       }
       if (f.datos.pideNombre && p.nombre && p.nombre !== 'Acompañante') {
         let nom = String(p.nombre).trim(), ape = String(p.apellido || '').trim();
@@ -1139,7 +1149,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
     datos.forEach(d => {
       const quien = d.nombre === 'Acompañante' ? 'Acompañante' : [d.nombre, d.apellido].filter(Boolean).join(' ');
       if (!quien) return;
-      linea(quien + ': ', d.asiste === 'si' ? 'asiste' + (d.dieta && d.dieta !== 'Ninguna' ? ' · ' + d.dieta : '') : 'no asiste');
+      linea(quien + ': ', d.asiste === 'si' ? 'asiste' + (d.dieta && d.dieta !== 'Ninguna' && d.dieta !== 'mantener' ? ' · ' + d.dieta : '') : 'no asiste');
     });
     const cancion = $('cancion-block').hidden ? '' : $('f-cancion').value.trim();
     if (cancion) linea('Canción: ', cancion);
@@ -1246,13 +1256,18 @@ html.js .reveal.in { opacity: 1; transform: none; }
   if (!codigo) { const r = leeLocal(); if (r) muestraPrevia(r); }
   if (codigo && CONFIG.api) {
     $('env-to').style.visibility = 'hidden';
-    const ctrl = window.AbortController ? new AbortController() : null;
-    const espera = setTimeout(() => { if (ctrl) ctrl.abort(); }, 8000);
-    fetch(CONFIG.api + '?id=' + enc2(codigo), ctrl ? { signal: ctrl.signal } : {})
-      .then(r => r.json())
-      .then(j => aplicaInvitado(j && j.ok ? j : null))
-      .catch(() => aplicaInvitado(null))
-      .then(() => clearTimeout(espera));
+    // La aplicación de Google puede tardar en responder, sobre todo la primera vez: hasta 15 segundos por intento
+    // y un segundo intento si falla la conexión. Un código que no existe responde al tiro y no se reintenta.
+    const cargaInvitado = intento => {
+      const ctrl = window.AbortController ? new AbortController() : null;
+      const espera = setTimeout(() => { if (ctrl) ctrl.abort(); }, 15000);
+      fetch(CONFIG.api + '?id=' + enc2(codigo), ctrl ? { signal: ctrl.signal } : {})
+        .then(r => r.json())
+        .then(
+          j => { clearTimeout(espera); aplicaInvitado(j && j.ok ? j : null); },
+          () => { clearTimeout(espera); if (intento < 2) cargaInvitado(intento + 1); else aplicaInvitado(null); });
+    };
+    cargaInvitado(1);
   }
 
   /* ===== Música: MP3 si existe (desde CONFIG.musicaInicio); si no, caja musical generada ===== */

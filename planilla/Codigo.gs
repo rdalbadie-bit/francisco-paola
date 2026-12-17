@@ -352,11 +352,13 @@ function reglaFormato_(sh, marca, formula, rango, fondo, letra) {
 // (10 a 15 dígitos que no empiezan con 56). Si no calza, dice "Revisar teléfono" y la celda G se pinta.
 function formulasInvitados_(inv) {
   inv.getRange('H1').setFormula('={"Link personal"; ARRAYFORMULA(IF((C2:C="")+(A2:A=""),, "' + LINK_BASE + '"&A2:A))}');
-  const t = 'REGEXREPLACE(TO_TEXT(G2:G),"[^0-9]","")', L = 'LEN(' + t + ')';
+  // Solo dígitos, y sin el "00" de marcación internacional (0056 9… = +56 9…)
+  const t = 'REGEXREPLACE(REGEXREPLACE(TO_TEXT(G2:G),"[^0-9]",""),"^00","")', L = 'LEN(' + t + ')';
   const calza = '((' + L + '=9)*(LEFT(' + t + ',1)="9")+(' + L + '=11)*(LEFT(' + t + ',3)="569")' +
     '+(LEFT(' + t + ',2)<>"56")*(' + L + '>=10)*(' + L + '<=15)*(1-(' + L + '=10)*(LEFT(' + t + ',1)="9")))';
   const texto = 'SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(SUBSTITUTE(' +
-    'IF(E2:E="",Mensaje!$B$1,IF(REGEXMATCH(LOWER(E2:E),"^acompa"),Mensaje!$B$3,Mensaje!$B$2)),' +
+    // Con acompañante si E o F tienen algo (igual que la invitación y el panel); sin nombre si E está vacío o dice "Acompañante"
+    'IF((E2:E="")*(F2:F=""),Mensaje!$B$1,IF((E2:E="")+REGEXMATCH(LOWER(E2:E),"^acompa"),Mensaje!$B$3,Mensaje!$B$2)),' +
     '"{nombre}",C2:C),"{acompañante}",E2:E),"{novio}",IF(B2:B="Francisco","Paola","Francisco")),"{link}",H2:H)';
   // "Enviar" abre enviar.html; su botón "Enviar por WhatsApp" anota la fecha en P y abre WhatsApp.
   // Los datos van después del # (no viajan a ningún servidor): i = código, n = celular, t = mensaje.
@@ -365,7 +367,7 @@ function formulasInvitados_(inv) {
     'HYPERLINK("' + ENVIAR_BASE + '#i="&A2:A&"&n="&IF(' + L + '=9,"56","")&' + t + '&"&t="&ENCODEURL(' + texto + '),"Enviar"))))))}');
   inv.getRange('G1').setNote('Celular chileno: 9 1234 5678 o +56 9 1234 5678. Extranjero: con su código de país ' +
     '(ej.: +54 9 11 1234 5678). Si el número no calza, en vez de "Enviar" aparece "Revisar teléfono" y la celda se pinta.');
-  const t1 = 'REGEXREPLACE(TO_TEXT($G2),"[^0-9]","")', L1 = 'LEN(' + t1 + ')';
+  const t1 = 'REGEXREPLACE(REGEXREPLACE(TO_TEXT($G2),"[^0-9]",""),"^00","")', L1 = 'LEN(' + t1 + ')';
   reglaFormato_(inv, 'TO_TEXT($G2)',
     '=AND($G2<>"",NOT(OR(AND(' + L1 + '=9,LEFT(' + t1 + ',1)="9"),AND(' + L1 + '=11,LEFT(' + t1 + ',3)="569"),' +
     'AND(LEFT(' + t1 + ',2)<>"56",' + L1 + '>=10,' + L1 + '<=15,NOT(AND(' + L1 + '=10,LEFT(' + t1 + ',1)="9"))))))',
@@ -392,6 +394,12 @@ function formulasInvitados_(inv) {
   inv.setColumnWidth(17, 120);
   inv.getRange('Q1').setNote('Se llena sola: primera vez que alguien abrió el sobre desde el link personal de esta fila. ' +
     'Si ustedes mismos abren el link de un invitado y tocan el sello, también queda anotado (se puede borrar).');
+
+  // A "Código": rojo si se repite (una fila copiada entera). Con un código repetido la invitación no carga hasta corregirlo.
+  reglaFormato_(inv, 'COUNTIF($A$2:$A', '=AND($A2<>"",COUNTIF($A$2:$A,$A2)>1)', inv.getRange('A2:A'), '#F8D7DA', '#8A1C2B');
+  inv.getRange('A1').setNote('Se crea solo. Si se repite, se pinta de rojo y esas invitaciones no cargan hasta corregirlo ' +
+    '(borra el código de la fila copiada: se crea uno nuevo). Para reemplazar a un invitado por otra persona, borra su ' +
+    'código: se crea uno nuevo y se limpian sus respuestas y marcas. Si solo corriges un nombre, deja el código.');
 
   filtrosInvitados_(inv);
 }
@@ -581,9 +589,23 @@ function onEdit(e) {
   if (sh.getName() !== 'Invitados' || e.range.getRow() < 2) return;
   const c1 = e.range.getColumn(), c2 = e.range.getLastColumn();
   if (c1 <= 7 && c2 >= 7) arreglaTelefonos_(sh.getRange(e.range.getRow(), 7, e.range.getNumRows(), 1));
+  avisaCambioDePersona_(e, sh);
   // Cualquier cambio en las columnas celestes (B a G) completa los códigos que falten. Si se escribe muy
   // rápido, Google junta varias ediciones y puede no avisar la del nombre; la siguiente edición lo arregla.
   if (c1 <= 7 && c2 >= 2) codigosFaltantes();
+}
+
+// El código identifica a la invitación, no a la persona: si se cambia el nombre en una fila que ya se envió o ya
+// respondió, la persona nueva heredaría el link, la respuesta y las marcas. Se avisa cómo evitarlo.
+function avisaCambioDePersona_(e, sh) {
+  try {
+    if (e.range.getColumn() !== 3 || e.range.getNumRows() !== 1 || e.range.getNumColumns() !== 1) return;
+    if (e.oldValue === undefined || String(e.oldValue).trim() === '' || String(e.value == null ? '' : e.value).trim() === String(e.oldValue).trim()) return;
+    const f = sh.getRange(e.range.getRow(), 1, 1, 17).getValues()[0];
+    if (!String(f[0]).trim() || (f[9] === '' && f[15] === '')) return;
+    e.source.toast('Cambiaste el nombre de una invitación que ya se envió o ya respondió. Si es otra persona, borra su ' +
+      'código (columna A): se crea uno nuevo y se limpian sus respuestas y marcas.', 'Invitación ya usada', 15);
+  } catch (err) { /* el aviso es solo una ayuda */ }
 }
 
 // Un teléfono escrito como "+56 9 ..." se lee como fórmula: lo dejamos como texto.
@@ -607,10 +629,16 @@ function codigosFaltantes() {
     const usados = new Set(vals.map(v => normaliza_(v[0])).filter(String));
     vals.forEach((v, i) => {
       if (String(v[0]).trim() || !String(v[2]).trim()) return;
+      const celda = sh.getRange(i + 2, 1);
+      if (String(celda.getValue()).trim()) return;      // otra ejecución ya le puso código mientras tanto
       let c;
       do { c = nuevoCodigo_(); } while (usados.has(c));
       usados.add(c);
-      sh.getRange(i + 2, 1).setValue(c);
+      celda.setValue(c);
+      // Un código nuevo parte de cero: sin respuesta, sin "Enviada" ni "Abrió" (por ejemplo, si se borró el código
+      // para reemplazar a un invitado). Las respuestas anteriores quedan en Confirmaciones como "Invitación borrada".
+      sh.getRange(i + 2, 10, 1, 4).clearContent();
+      sh.getRange(i + 2, 16, 1, 2).clearContent();
     });
   } finally {
     if (lock) lock.releaseLock();
@@ -635,7 +663,7 @@ function panelEnvio() {
 
 // El número con código de país, o '' si no calza. Misma regla que la fórmula de la columna "Enviar".
 function telefono_(s) {
-  const t = String(s == null ? '' : s).replace(/[^0-9]/g, '');
+  const t = String(s == null ? '' : s).replace(/[^0-9]/g, '').replace(/^00/, '');
   if (t.length === 9 && t[0] === '9') return '56' + t;
   if (t.length === 11 && t.indexOf('569') === 0) return t;
   if (t.indexOf('56') !== 0 && t.length >= 10 && t.length <= 15 && !(t.length === 10 && t[0] === '9')) return t;
@@ -651,11 +679,15 @@ function panelInvitados() {
   const msj = ss.getSheetByName('Mensaje').getRange('B1:B3').getDisplayValues().map(r => r[0]);
   const zona = ss.getSpreadsheetTimeZone();
   const fecha = v => (v instanceof Date ? Utilities.formatDate(v, zona, 'dd-MM HH:mm') : String(v || '').trim());
-  return inv.getRange(2, 1, n, 17).getValues().map(r => {
+  const filas = inv.getRange(2, 1, n, 17).getValues();
+  const repetidos = {};
+  filas.forEach(r => { const c = String(r[0]).trim().toLowerCase(); if (c) repetidos[c] = (repetidos[c] || 0) + 1; });
+  return filas.map(r => {
     const [codigo, de, nombre, apellido, acomp, apeAcomp, tel] = r.slice(0, 7).map(x => String(x).trim());
     if (!nombre) return null;
     const numero = telefono_(tel);
-    const problema = !de ? 'Falta "Invitado de"' : !codigo ? 'Falta el código' : !tel ? 'Falta el teléfono'
+    const problema = !de ? 'Falta "Invitado de"' : !codigo ? 'Falta el código'
+      : repetidos[codigo.toLowerCase()] > 1 ? 'Código repetido (columna A)' : !tel ? 'Falta el teléfono'
       : !numero ? 'Revisar teléfono' : '';
     let url = '';
     if (!problema) {
@@ -773,10 +805,10 @@ const MAX_CUERPO = 4000;             // tamaño máximo de una respuesta, en car
 function doGet(e) {
   const id = normaliza_(e && e.parameter && e.parameter.id);
   if (!/^[a-z0-9]{4,20}$/.test(id)) return json_({ ok: false });
-  // Si en 10 minutos llegan muchos códigos que no existen, alguien está probando al azar: se pausa la consulta.
-  if (contador_('get-falla') > 60) return json_({ ok: false, error: 'ocupado' });
+  // No se pausa la consulta cuando fallan muchos códigos: un contador global dejaría sin su invitación a los
+  // invitados verdaderos si alguien manda códigos al azar, y adivinar uno de 8 caracteres no es práctico.
   const inv = buscaInvitado_(id);
-  if (!inv) { suma_('get-falla'); return json_({ ok: false }); }
+  if (!inv) return json_({ ok: false });
   const d = inv.datos.map(x => String(x).trim());
   const conAcompanante = d[4] !== '' || d[5] !== '';
   const sinNombre = conAcompanante && (d[4] === '' || /^acompa/i.test(d[4]));
@@ -798,6 +830,19 @@ function mesaInvitacion_(fila) {
   if (Date.now() < MESA_DESDE.getTime()) return '';
   const celda = SpreadsheetApp.getActive().getSheetByName('Invitados').getRange(fila, 15);
   return String(celda.getDisplayValue() || '').trim().replace(/^mesa\s+/i, '').slice(0, 20);
+}
+
+// Alimentación guardada de la respuesta anterior de este código, por tipo ('Invitado' / 'Acompañante'), solo de quien
+// asiste. Se usa dentro del servidor: nunca se devuelve por el link.
+function dietasPrevias_(codigo) {
+  const conf = SpreadsheetApp.getActive().getSheetByName('Confirmaciones');
+  const m = conf.getLastRow() - 1;
+  const out = {};
+  if (m < 1) return out;
+  conf.getRange(2, 1, m, H_CONF.length).getValues().forEach(r => {
+    if (String(r[1]).trim().toLowerCase() === codigo && String(r[6]) === 'Sí') out[String(r[3])] = String(r[7] || '').trim();
+  });
+  return out;
 }
 
 // Respuesta ya guardada para este código, sin alimentación ni alergias (datos de salud: no viajan por el link).
@@ -831,7 +876,6 @@ function doPost(e) {
     if (!d || typeof d !== 'object') return json_({ ok: false, error: 'datos' });
     if (d.accion === 'enviada') return marcaEnviada_(d.codigo, d.toque);   // tiene su propio límite: no gasta el de respuestas
     if (d.accion === 'abierta') return marcaAbierta_(d.codigo, d.toque);   // ídem
-    if (suma_('post') > 150) return json_({ ok: false, error: 'ocupado' });
     const codigo = normaliza_(d.codigo);
     const clave = normaliza_(d.clave);
     if (codigo && !/^[a-z0-9]{4,20}$/.test(codigo)) return json_({ ok: false, error: 'invitacion' });
@@ -841,7 +885,9 @@ function doPost(e) {
     if (lista.length < 1 || lista.length > 2) return json_({ ok: false, error: 'plazas' });
     const personas = lista.map(leePersona_);
     if (personas.some(p => !p)) return json_({ ok: false, error: 'datos' });
+    if (!codigo && personas.some(p => p.dieta === 'mantener')) return json_({ ok: false, error: 'datos' });   // solo con link personal
     const cancion = limpia_(d.cancion, 150);
+    if (suma_('post') > 150) return json_({ ok: false, error: 'ocupado' });   // después de revisar el envío: los datos malos no gastan el límite
 
     // 2) Escribir con el candado puesto (una respuesta a la vez)
     lock = LockService.getScriptLock();
@@ -852,6 +898,17 @@ function doPost(e) {
     if (codigo) {
       inv = buscaInvitado_(codigo);
       if (!inv) return json_({ ok: false, error: 'invitacion' });
+      // "Mantener la alimentación que indiqué antes": se toma de la respuesta guardada (no viaja por el link)
+      if (personas.some(p => p.dieta === 'mantener')) {
+        const previas = dietasPrevias_(codigo);
+        let falta = false;
+        personas.forEach((p, k) => {
+          if (p.dieta !== 'mantener') return;
+          p.dieta = previas[k === 0 ? 'Invitado' : 'Acompañante'] || '';
+          if (!p.dieta) falta = true;
+        });
+        if (falta) return json_({ ok: false, error: 'datos' });
+      }
       const r = filasInvitacion_(inv, codigo, personas, cancion, ahora);
       if (r.error) return json_({ ok: false, error: r.error });
       filas = r.filas;
@@ -868,10 +925,13 @@ function doPost(e) {
     if (inv) {
       try {
         const hoja = ss.getSheetByName('Invitados');
-        const actual = buscaInvitado_(codigo) || inv;
-        hoja.getRange(actual.fila, 10, 1, 4).setValues([[ahora, filas[0][6], filas[1] ? filas[1][6] : '',
-          filas.filter(f => f[6] === 'Sí').length]]);
-        completaNombres_(hoja, actual, filas);
+        // Se busca de nuevo: si alguien borró u ordenó filas mientras tanto, no se escribe en la fila de otra persona.
+        const actual = buscaInvitado_(codigo);
+        if (actual) {
+          hoja.getRange(actual.fila, 10, 1, 4).setValues([[ahora, filas[0][6], filas[1] ? filas[1][6] : '',
+            filas.filter(f => f[6] === 'Sí').length]]);
+          completaNombres_(hoja, actual, filas);
+        }
       } catch (err) {
         console.error('No se pudo actualizar Invitados para ' + codigo + ': ' + err);
       }
@@ -924,6 +984,7 @@ function leePersona_(p) {
     dieta = String(p.dieta || '').trim();
     const otro = /^Otro:\s*(\S.*)$/.exec(dieta);
     if (otro) dieta = limpia_('Otro: ' + otro[1].trim(), 130);
+    else if (dieta === 'mantener') { /* se reemplaza por la alimentación de su respuesta anterior (ver doPost) */ }
     else if (DIETAS.indexOf(dieta) < 0) return null;
   }
   return { asiste, dieta, nombre: String(p.nombre || '').trim().slice(0, 80), apellido: String(p.apellido || '').trim().slice(0, 80) };
@@ -986,13 +1047,16 @@ function completaNombres_(sh, inv, nuevas) {
   }
 }
 
+// La fila de una invitación según su código. Si el código está repetido (por ejemplo, se copió una fila entera),
+// no se sabe de quién es: devuelve null, para no mostrar ni cambiar la invitación de otra persona.
 function buscaInvitado_(codigo) {
   const sh = SpreadsheetApp.getActive().getSheetByName('Invitados');
   const n = sh.getLastRow() - 1;
   if (n < 1) return null;
   const vals = sh.getRange(2, 1, n, 6).getValues();
-  const i = vals.findIndex(v => String(v[0]).trim().toLowerCase() === codigo);
-  return i < 0 ? null : { fila: i + 2, datos: vals[i] };
+  const coinciden = [];
+  vals.forEach((v, i) => { if (String(v[0]).trim().toLowerCase() === codigo) coinciden.push(i); });
+  return coinciden.length === 1 ? { fila: coinciden[0] + 2, datos: vals[coinciden[0]] } : null;
 }
 
 function normaliza_(s) {
