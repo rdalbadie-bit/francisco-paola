@@ -877,15 +877,12 @@ function doPost(e) {
     if (d.accion === 'enviada') return marcaEnviada_(d.codigo, d.toque);   // tiene su propio límite: no gasta el de respuestas
     if (d.accion === 'abierta') return marcaAbierta_(d.codigo, d.toque);   // ídem
     const codigo = normaliza_(d.codigo);
-    const clave = normaliza_(d.clave);
-    if (codigo && !/^[a-z0-9]{4,20}$/.test(codigo)) return json_({ ok: false, error: 'invitacion' });
-    if (!codigo && !/^[a-z0-9]{12,40}$/.test(clave)) return json_({ ok: false, error: 'datos' });
-    if (!codigo && suma_('post-general') > 30) return json_({ ok: false, error: 'ocupado' });
+    // Solo se responde con el link personal: sin código (o con uno que no existe) no se guarda nada.
+    if (!/^[a-z0-9]{4,20}$/.test(codigo)) return json_({ ok: false, error: 'invitacion' });
     const lista = Array.isArray(d.personas) ? d.personas : [];
     if (lista.length < 1 || lista.length > 2) return json_({ ok: false, error: 'plazas' });
     const personas = lista.map(leePersona_);
     if (personas.some(p => !p)) return json_({ ok: false, error: 'datos' });
-    if (!codigo && personas.some(p => p.dieta === 'mantener')) return json_({ ok: false, error: 'datos' });   // solo con link personal
     const cancion = limpia_(d.cancion, 150);
     if (suma_('post') > 150) return json_({ ok: false, error: 'ocupado' });   // después de revisar el envío: los datos malos no gastan el límite
 
@@ -894,47 +891,36 @@ function doPost(e) {
     if (!lock.tryLock(15000)) { lock = null; return json_({ ok: false, error: 'ocupado' }); }
     const ss = SpreadsheetApp.getActive();
     const ahora = new Date();
-    let filas, inv = null;
-    if (codigo) {
-      inv = buscaInvitado_(codigo);
-      if (!inv) return json_({ ok: false, error: 'invitacion' });
-      // "Mantener la alimentación que indiqué antes": se toma de la respuesta guardada (no viaja por el link)
-      if (personas.some(p => p.dieta === 'mantener')) {
-        const previas = dietasPrevias_(codigo);
-        let falta = false;
-        personas.forEach((p, k) => {
-          if (p.dieta !== 'mantener') return;
-          p.dieta = previas[k === 0 ? 'Invitado' : 'Acompañante'] || '';
-          if (!p.dieta) falta = true;
-        });
-        if (falta) return json_({ ok: false, error: 'datos' });
-      }
-      const r = filasInvitacion_(inv, codigo, personas, cancion, ahora);
-      if (r.error) return json_({ ok: false, error: r.error });
-      filas = r.filas;
-    } else {
-      // Link general: una persona, identificada por la clave al azar que guarda su celular
-      const p = personas[0];
-      if (lista.length !== 1) return json_({ ok: false, error: 'plazas' });
-      if (!p.nombre || !p.apellido) return json_({ ok: false, error: 'nombre' });
-      filas = [[ahora, 'general-' + clave, '', 'Invitado', limpia_(p.nombre, 80), limpia_(p.apellido, 80), p.asiste, p.dieta, cancion]];
+    const inv = buscaInvitado_(codigo);
+    if (!inv) return json_({ ok: false, error: 'invitacion' });
+    // "Mantener la alimentación que indiqué antes": se toma de la respuesta guardada (no viaja por el link)
+    if (personas.some(p => p.dieta === 'mantener')) {
+      const previas = dietasPrevias_(codigo);
+      let falta = false;
+      personas.forEach((p, k) => {
+        if (p.dieta !== 'mantener') return;
+        p.dieta = previas[k === 0 ? 'Invitado' : 'Acompañante'] || '';
+        if (!p.dieta) falta = true;
+      });
+      if (falta) return json_({ ok: false, error: 'datos' });
     }
-    guardaFilas_(ss.getSheetByName('Confirmaciones'), filas[0][1], filas);
+    const r = filasInvitacion_(inv, codigo, personas, cancion, ahora);
+    if (r.error) return json_({ ok: false, error: r.error });
+    const filas = r.filas;
+    guardaFilas_(ss.getSheetByName('Confirmaciones'), codigo, filas);
 
     // 3) Resumen en Invitados. Si falla, la respuesta ya quedó guardada: se anota el error y se responde que sí.
-    if (inv) {
-      try {
-        const hoja = ss.getSheetByName('Invitados');
-        // Se busca de nuevo: si alguien borró u ordenó filas mientras tanto, no se escribe en la fila de otra persona.
-        const actual = buscaInvitado_(codigo);
-        if (actual) {
-          hoja.getRange(actual.fila, 10, 1, 4).setValues([[ahora, filas[0][6], filas[1] ? filas[1][6] : '',
-            filas.filter(f => f[6] === 'Sí').length]]);
-          completaNombres_(hoja, actual, filas);
-        }
-      } catch (err) {
-        console.error('No se pudo actualizar Invitados para ' + codigo + ': ' + err);
+    try {
+      const hoja = ss.getSheetByName('Invitados');
+      // Se busca de nuevo: si alguien borró u ordenó filas mientras tanto, no se escribe en la fila de otra persona.
+      const actual = buscaInvitado_(codigo);
+      if (actual) {
+        hoja.getRange(actual.fila, 10, 1, 4).setValues([[ahora, filas[0][6], filas[1] ? filas[1][6] : '',
+          filas.filter(f => f[6] === 'Sí').length]]);
+        completaNombres_(hoja, actual, filas);
       }
+    } catch (err) {
+      console.error('No se pudo actualizar Invitados para ' + codigo + ': ' + err);
     }
     return json_({ ok: true });
   } catch (err) {

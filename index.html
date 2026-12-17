@@ -667,6 +667,10 @@ html.js .reveal.in { opacity: 1; transform: none; }
             <p class="letter-title" data-s="¡Queremos celebrar contigo!" data-p="¡Queremos celebrar con ustedes!">¡Queremos celebrar contigo!</p>
             <p class="letter-msg" data-s="Este día no sería lo mismo sin ti. Confirmar te toma un minuto y nos ayuda a preparar todo para recibirte." data-p="Este día no sería lo mismo sin ustedes. Confirmar les toma un minuto y nos ayuda a preparar todo para recibirlos.">Este día no sería lo mismo sin ti. Confirmar te toma un minuto y nos ayuda a preparar todo para recibirte.</p>
           </div>
+          <div class="letter-intro" id="sin-link" hidden>
+            <p class="letter-title">Confirma con tu link personal</p>
+            <p class="letter-msg">Cada invitación tiene su propio link, que te llegó por WhatsApp. Ábrelo para confirmar tu asistencia. Si no lo encuentras, escríbele a Paola o a Francisco y te lo vuelven a enviar.</p>
+          </div>
           <form id="rsvp-form" novalidate>
             <div id="personas"></div>
             <div id="cancion-block">
@@ -1161,33 +1165,8 @@ html.js .reveal.in { opacity: 1; transform: none; }
     if (modo !== 'previa') $('gracias').focus();
   }
 
-  // Link general (sin código): este celular recuerda que ya respondió (nombre y asistencia, sin alimentación)
-  // y una clave al azar que identifica su respuesta en la planilla. Con link personal no se guarda nada aquí.
-  const CLAVE_LOCAL = 'fp-rsvp-general';
-  let claveTemporal = '';
-  function nuevaClave() {
-    const b = new Uint8Array(16);
-    if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(b); else for (let i = 0; i < b.length; i++) b[i] = Math.floor(Math.random() * 256);
-    return Array.from(b, x => (x % 36).toString(36)).join('');
-  }
-  function claveGeneral() {
-    try {
-      let c = localStorage.getItem('fp-rsvp-clave') || '';
-      if (!/^[a-z0-9]{12,40}$/.test(c)) { c = nuevaClave(); localStorage.setItem('fp-rsvp-clave', c); }
-      return c;
-    } catch (e) { return claveTemporal || (claveTemporal = nuevaClave()); }
-  }
-  const sinDieta = ps => ps.map(p => ({ nombre: p.nombre, apellido: p.apellido, asiste: p.asiste }));
-  function guardaLocal(cuerpo) {
-    if (codigo) return;
-    try { localStorage.setItem(CLAVE_LOCAL, JSON.stringify({ fecha: new Date().toISOString(), cancion: cuerpo.cancion, personas: sinDieta(cuerpo.personas) })); } catch (e) { /* sin almacenamiento */ }
-  }
-  function leeLocal() {
-    try {
-      const r = JSON.parse(localStorage.getItem(CLAVE_LOCAL) || 'null');
-      return r && r.personas && r.personas.length ? r : null;
-    } catch (e) { return null; }
-  }
+  // Antes se podía responder con el link general y el celular guardaba el nombre y una clave. Ya no: se borra lo guardado.
+  try { localStorage.removeItem('fp-rsvp-general'); localStorage.removeItem('fp-rsvp-clave'); } catch (e) { /* sin almacenamiento */ }
   const MENSAJES = {
     invitacion: 'No encontramos tu invitación. Abre el link que te enviaron por WhatsApp.',
     plazas: 'Tu invitación cambió. Vuelve a abrir el link que te enviaron.',
@@ -1201,7 +1180,7 @@ html.js .reveal.in { opacity: 1; transform: none; }
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (enviando) return;
-    if (codigo && !cargada) {
+    if (!cargada) {
       err.textContent = 'Todavía no cargamos tu invitación. Revisa tu conexión y vuelve a abrir el link que te enviaron.';
       err.hidden = false;
       return;
@@ -1224,14 +1203,12 @@ html.js .reveal.in { opacity: 1; transform: none; }
       cancion: $('cancion-block').hidden ? '' : $('f-cancion').value.trim(),
       personas: datos.map(d => ({ nombre: d.nombre, apellido: d.apellido, asiste: d.asiste, dieta: d.dieta }))
     };
-    if (!codigo) cuerpo.clave = claveGeneral();
     const ctrlEnvio = window.AbortController ? new AbortController() : null;
     const plazoEnvio = setTimeout(() => { if (ctrlEnvio) ctrlEnvio.abort(); }, 25000);
     fetch(CONFIG.api, Object.assign({ method: 'POST', body: JSON.stringify(cuerpo) }, ctrlEnvio ? { signal: ctrlEnvio.signal } : {}))
       .then(r => r.json())
       .then(j => {
         if (!j || !j.ok) { const x = new Error('rechazada'); x.motivo = (j && j.error) || ''; throw x; }
-        guardaLocal(cuerpo);
         muestraGracias(datos, respondida ? 'cambio' : 'nueva');
         respondida = true;
       })
@@ -1251,9 +1228,14 @@ html.js .reveal.in { opacity: 1; transform: none; }
     send.focus();
   });
 
-  // Sin código (link general): una sola persona que escribe su nombre.
-  armaFichas([{ titulo: '', pideNombre: true }]);
-  if (!codigo) { const r = leeLocal(); if (r) muestraPrevia(r); }
+  if (!codigo) {
+    // Sin link personal no hay formulario: cada respuesta va atada a una invitación de la lista.
+    form.hidden = true;
+    $('letter-intro').hidden = true;
+    $('sin-link').hidden = false;
+  } else {
+    armaFichas([{ titulo: '', pideNombre: true }]);   // mientras llegan los datos de la invitación
+  }
   if (codigo && CONFIG.api) {
     $('env-to').style.visibility = 'hidden';
     // La aplicación de Google puede tardar en responder, sobre todo la primera vez: hasta 15 segundos por intento
